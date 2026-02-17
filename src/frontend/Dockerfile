@@ -18,6 +18,7 @@ COPY ./src/frontend/providers/ providers/
 COPY ./src/frontend/services/ services/
 COPY ./src/frontend/styles/ styles/
 COPY ./src/frontend/types/ types/
+COPY ./src/frontend/otel-logger.ts otel-logger.ts
 
 COPY ./src/frontend/utils/enums/ utils/enums/
 COPY ./src/frontend/utils/telemetry/ utils/telemetry/

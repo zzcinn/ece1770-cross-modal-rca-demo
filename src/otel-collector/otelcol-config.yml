@@ -125,14 +125,14 @@ exporters:
     endpoint: "jaeger:4317"
     tls:
       insecure: true
-    sending_queue:
-      batch:
+  otlp_grpc/signoz:
+    endpoint: "host.docker.internal:4317"
+    tls:
+      insecure: true
   otlp_http/prometheus:
     endpoint: "http://prometheus:9090/api/v1/otlp"
     tls:
       insecure: true
-    sending_queue:
-      batch:
   opensearch:
     logs_index: otel-logs
     logs_index_time_format: "yyyy-MM-dd"
@@ -206,7 +206,7 @@ service:
     traces:
       receivers: [otlp]
       processors: [resourcedetection, memory_limiter, transform/sanitize_spans]
-      exporters: [otlp_grpc/jaeger, debug, spanmetrics]
+      exporters: [otlp_grpc/jaeger, otlp_grpc/signoz, debug, spanmetrics]
     metrics:
       receivers: [docker_stats, httpcheck/frontend-proxy, hostmetrics, nginx, otlp, postgresql, redis, spanmetrics]
       processors: [resourcedetection, memory_limiter]
@@ -214,7 +214,7 @@ service:
     logs:
       receivers: [otlp]
       processors: [resourcedetection, memory_limiter]
-      exporters: [opensearch, debug]
+      exporters: [opensearch, debug, otlp_grpc/signoz]
   telemetry:
     metrics:
       readers:

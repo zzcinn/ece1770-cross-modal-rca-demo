@@ -1,57 +1,22 @@
-*~
-*.iml
-*.ipr
-*.iws
-*.pyc
-.nb-gradle
-.nb-gradle-properties
-.swp
-.DS_Store
-\#*\#
-
-docker-compose.override.yml
-
-# Eclipse
-.classpath
-.project
-.settings
-
-bin/
-obj/
-.vs/
-.vscode
-.gradle/
-.idea/
-build/
+# Node / Next
 node_modules/
-coverage
 .next/
-out/
-build
-next-env.d.ts
-vendor/
-composer.lock
-.venv
-.dockerhub.env
-.ghcr.env
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-src/frontend/cypress/videos
-src/frontend/cypress/screenshots
-src/shipping/target/
-test/tracetesting/tracetesting-vars.yaml
+# env / secrets
+.env
+.env.*
+*.pem
+*.key
 
-# Ignore copied/generated protobuf files
-/src/accounting/src/protos/
-/src/cart/src/protos/
-/src/fraud-detection/src/main/proto
-/src/payment/demo.proto
-/src/shipping/proto/
-/src/currency/proto
-/src/frontend/pb
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
 
-# Android
-*.apk
+# Docker
+**/.docker/
 
-!src/currency/build
-src/cart/src/Program.cs.bak
-src/flagd/demo.flagd.json.bak
