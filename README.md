@@ -1,162 +1,131 @@
-<!-- markdownlint-disable-next-line -->
-# <img src="https://opentelemetry.io/img/logos/opentelemetry-logo-nav.png" alt="OTel logo" width="45"> OpenTelemetry Demo
+# ECE1770 Cross-Modal RCA Demo (Logs + Traces) — SigNoz + OTel Demo
 
-[![Slack](https://img.shields.io/badge/slack-@cncf/otel/demo-brightgreen.svg?logo=slack)](https://cloud-native.slack.com/archives/C03B4CWV4DA)
-[![Version](https://img.shields.io/github/v/release/open-telemetry/opentelemetry-demo?color=blueviolet)](https://github.com/open-telemetry/opentelemetry-demo/releases)
-[![Commits](https://img.shields.io/github/commits-since/open-telemetry/opentelemetry-demo/latest?color=ff69b4&include_prereleases)](https://github.com/open-telemetry/opentelemetry-demo/graphs/commit-activity)
-[![Downloads](https://img.shields.io/docker/pulls/otel/demo)](https://hub.docker.com/r/otel/demo)
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg?color=red)](https://github.com/open-telemetry/opentelemetry-demo/blob/main/LICENSE)
-[![Integration Tests](https://github.com/open-telemetry/opentelemetry-demo/actions/workflows/run-integration-tests.yml/badge.svg)](https://github.com/open-telemetry/opentelemetry-demo/actions/workflows/run-integration-tests.yml)
-[![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/opentelemetry-demo)](https://artifacthub.io/packages/helm/opentelemetry-helm/opentelemetry-demo)
-[![FOSSA Status](https://app.fossa.com/api/projects/custom%2B162%2Fgithub.com%2Fopen-telemetry%2Fopentelemetry-demo.svg?type=shield&issueType=license)](https://app.fossa.com/projects/custom%2B162%2Fgithub.com%2Fopen-telemetry%2Fopentelemetry-demo?ref=badge_shield&issueType=license)
-[![FOSSA Status](https://app.fossa.com/api/projects/custom%2B162%2Fgithub.com%2Fopen-telemetry%2Fopentelemetry-demo.svg?type=shield&issueType=security)](https://app.fossa.com/projects/custom%2B162%2Fgithub.com%2Fopen-telemetry%2Fopentelemetry-demo?ref=badge_shield&issueType=security)
-[![OpenSSF Scorecard for opentelemetry-demo](https://api.scorecard.dev/projects/github.com/open-telemetry/opentelemetry-demo/badge)](https://scorecard.dev/viewer/?uri=github.com/open-telemetry/opentelemetry-demo)
-[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/9247/badge)](https://www.bestpractices.dev/en/projects/9247)
+This repository is for the UofT ECE1770 course project: **Cross-Modal Root Cause Analysis (RCA) for Microservices**.  
+Goal: in a controllable microservice testbed, we create **labeled incidents (ground truth)** via **fault injection**, export **logs/traces** from SigNoz, perform a minimal **trace-log alignment** using a `(trace_id, span_id)` join, and generate **service-level feature tables** (label column is `v`) as preparation for learning log/trace fusion weights with a lightweight model (e.g., logistic regression).
 
-## Welcome to the OpenTelemetry Astronomy Shop Demo
+> Observability platform: **SigNoz**  
+> Testbed: **OpenTelemetry Demo** (docker compose)  
 
-This repository contains the OpenTelemetry Astronomy Shop, a microservice-based
-distributed system intended to illustrate the implementation of OpenTelemetry in
-a near real-world environment.
+---
 
-Our goals are threefold:
+## 0. Environment and Ports
 
-- Provide a realistic example of a distributed system that can be used to
-  demonstrate OpenTelemetry instrumentation and observability.
-- Build a base for vendors, tooling authors, and others to extend and
-  demonstrate their OpenTelemetry integrations.
-- Create a living example for OpenTelemetry contributors to use for testing new
-  versions of the API, SDK, and other components or enhancements.
+- OpenTelemetry Demo entry (frontend-proxy / Envoy)  
+  `http://localhost:8080`  
+  Load generator page: `http://localhost:8080/loadgen`
 
-We've already made [huge
-progress](https://github.com/open-telemetry/opentelemetry-demo/blob/main/CHANGELOG.md),
-and development is ongoing. We hope to represent the full feature set of
-OpenTelemetry across its languages in the future.
+- SigNoz UI  
+  `http://localhost:3302`  
+  (3302 is mapped to SigNoz internal 8080)
 
-If you'd like to help (**which we would love**), check out our [contributing
-guidance](./CONTRIBUTING.md).
+---
 
-If you'd like to extend this demo or maintain a fork of it, read our
-[fork guidance](https://opentelemetry.io/docs/demo/forking/).
+## What Completed So Far
 
-## Quick start
+### Phase / Week 1: Trace-Log Correlation (Done)
+- We implemented trace-log correlation on selected paths (e.g., `frontend` `/api/checkout`):
+  a lightweight logger injects `trace_id` / `span_id` into log attributes within the active span context.
+- In SigNoz:
+  - In the Trace view, selecting a span can show related Logs under **Related Signals** (for some spans)
+  - In Logs Explorer, you can precisely query logs by `trace_id` / `span_id`
 
-You can be up and running with the demo in a few minutes. Check out the docs for
-your preferred deployment method:
+> Note: not every span will automatically have logs. Only spans where the code path actually emits OTel logs and includes `span_id` will show logs under Related Signals.
 
-- [Docker](https://opentelemetry.io/docs/demo/docker_deployment/)
-- [Kubernetes](https://opentelemetry.io/docs/demo/kubernetes_deployment/)
+### Week 2: Export Logs/Traces via SigNoz API (Done)
+- SigNoz API used: `POST /api/v5/query_range`
+- Authentication header: `SIGNOZ-API-KEY`
+- Exported per incident window:
+  - Traces: error spans (`hasError = true`)
+  - Logs: alignable logs only (`trace_id != '' AND span_id != ''`)
 
-## Documentation
+### Week 3: Minimal Alignment + Service-Level Feature Tables (Done)
+- Join key: `(trace_id, span_id)`
+- Output features:
+  - `trace_error_span_count`
+  - `log_count`
+  - `aligned_trace_span_count`
+- Label column: **`v`** (`v=1` for the ground-truth root service, `v=0` otherwise)
+- Outputs: `datasets/service_features_v1.csv`, `datasets/service_features_v2.csv` 
 
-For detailed documentation, see [Demo Documentation][docs]. If you're curious
-about a specific feature, the [docs landing page][docs] can point you in the
-right direction.
+---
 
-## Demos featuring the Astronomy Shop
+## Prerequisite Setup (How to do the 3 required steps)
 
-We welcome any vendor to fork the project to demonstrate their services and
-adding a link below. The community is committed to maintaining the project and
-keeping it up to date for you.
+Before running the export + feature pipeline, you must:
+1) start **SigNoz** and **OpenTelemetry Demo**,
+2) set `SIGNOZ_URL` and `SIGNOZ_API_KEY`,
+3) prepare `datasets/incidents/incidents.csv`.
 
-|                           |                |                                  |
-|---------------------------|----------------|----------------------------------|
-| [AlibabaCloud LogService] | [Google Cloud] | [Oracle]                         |
-| [Apache Doris]            | [Grafana Labs] | [Parseable]                      |
-| [AppDynamics]             | [Guance]       | [Sentry]                         |
-| [Aspecto]                 | [Honeycomb.io] | [ServiceNow Cloud Observability] |
-| [Axiom]                   | [Instana]      | [SigNoz]                         |
-| [Axoflow]                 | [Kloudfuse]    | [Splunk]                         |
-| [Azure Data Explorer]     | [Kopai]        | [Sumo Logic]                     |
-| [Causely]                 | [Last9]        | [TelemetryHub]                   |
-| [ClickStack]              | [Liatrio]      | [Teletrace]                      |
-| [Coralogix]               | [Logz.io]      | [Tinybird]                       |
-| [Dash0]                   | [New Relic]    | [Tracetest]                      |
-| [Datadog]                 | [Oodle]        | [Tsuga]                          |
-| [Dynatrace]               | [OpenObserve]  | [Uptrace]                        |
-| [Elastic]                 | [OpenSearch]   | [VictoriaMetrics]                |
+---
 
-## Contributing
+### Start SigNoz + OpenTelemetry Demo, and Perpare Data
 
-To get involved with the project see our [CONTRIBUTING](CONTRIBUTING.md)
-documentation. Our [SIG Calls](CONTRIBUTING.md#join-a-sig-call) are every other
-Wednesday at 8:30 AM PST and anyone is welcome.
+> Run these commands from the repo root.
 
-### Maintainers
+```powershell
+cd signoz\deploy\docker
+docker compose up -d
+docker compose ps
 
-- [Juliano Costa](https://github.com/julianocosta89), Datadog
-- [Mikko Viitanen](https://github.com/mviitane), Dynatrace
-- [Pierre Tessier](https://github.com/puckpuck), Honeycomb
-- [Roger Coll](https://github.com/rogercoll), Elastic
+#Go back to the repo root
 
-For more information about the maintainer role, see the [community repository](https://github.com/open-telemetry/community/blob/main/guides/contributor/membership.md#maintainer).
+docker compose up -d
+docker compose ps
 
-### Approvers
+#Create API key in Signoz
+$env:SIGNOZ_URL="http://localhost:3302"
+$env:SIGNOZ_API_KEY="<PASTE_YOUR_SIGNOZ_API_KEY_HERE>"
 
-- [Cedric Ziel](https://github.com/cedricziel), Grafana Labs
-- [Shenoy Pratik](https://github.com/ps48), AWS OpenSearch
+echo $env:SIGNOZ_URL
+echo $env:SIGNOZ_API_KEY
 
-For more information about the approver role, see the [community repository](https://github.com/open-telemetry/community/blob/main/guides/contributor/membership.md#approver).
+#cd to the repo root
+mkdir datasets\incidents -Force
+notepad datasets\incidents\incidents.csv
+#Manmually input information, here is a template(edut times to match your run)
+#incident_id,start_utc,end_utc,root_service,fault_type,notes,example_trace_id,example_span_id,log_keywords
+#inc001,2026-03-03 21:38:00,2026-03-03 21:42:00,checkout,service_down,Stop checkout for 60s,,,POST /api/checkout 500 via_upstream
+#inc002,2026-03-03 21:51:00,2026-03-03 21:52:00,payment,service_down,Stop payment for 60s,,,POST /api/checkout 500 via_upstream
+#inc003,2026-03-03 22:01:00,2026-03-03 22:02:00,product-catalog,service_down,Stop product-catalog for 60s,,,GET /api/products/* 500 via_upstream
 
-### Emeritus
+# record start time in UTC
+Get-Date -AsUTC -Format "yyyy-MM-dd HH:mm:ss"
 
-- [Austin Parker](https://github.com/austinlparker)
-- [Carter Socha](https://github.com/cartersocha)
-- [Michael Maxwell](https://github.com/mic-max)
-- [Morgan McLean](https://github.com/mtwo)
-- [Penghan Wang](https://github.com/wph95)
-- [Reiley Yang](https://github.com/reyang)
-- [Ziqi Zhao](https://github.com/fatsheep9146)
+docker compose stop checkout
+Start-Sleep -Seconds 60
+docker compose start checkout
 
-For more information about the emeritus role, see the [community repository](https://github.com/open-telemetry/community/blob/main/guides/contributor/membership.md#emeritus-maintainerapprovertriager).
+# record end time in UTC
+Get-Date -AsUTC -Format "yyyy-MM-dd HH:mm:ss"
 
-### Thanks to all the people who have contributed
+#Then we can do the same to other services to create more service errors
 
-[![contributors](https://contributors-img.web.app/image?repo=open-telemetry/opentelemetry-demo)](https://github.com/open-telemetry/opentelemetry-demo/graphs/contributors)
+---
 
-[docs]: https://opentelemetry.io/docs/demo/
+## One-shot Run (Export + v2 Features)
 
-<!-- Links for Demos featuring the Astronomy Shop section -->
+After you have:
+- started SigNoz + OTel Demo,
+- set `SIGNOZ_URL` and `SIGNOZ_API_KEY`,
+- and prepared `datasets/incidents/incidents.csv`,
 
-[AlibabaCloud LogService]: https://github.com/aliyun-sls/opentelemetry-demo
-[AppDynamics]: https://community.splunk.com/t5/AppDynamics-Knowledge-Base/How-to-observe-Kubernetes-deployment-of-OpenTelemetry-demo-app/ta-p/741454
-[Apache Doris]: https://github.com/apache/doris-opentelemetry-demo
-[Aspecto]: https://github.com/aspecto-io/opentelemetry-demo
-[Axiom]: https://play.axiom.co/axiom-play-qf1k/dashboards/otel.traces.otel-demo-traces
-[Axoflow]: https://axoflow.com/opentelemetry-support-in-more-detail-in-axosyslog-and-syslog-ng/
-[Azure Data Explorer]: https://github.com/Azure/Azure-kusto-opentelemetry-demo
-[Causely]: https://github.com/causely-oss/otel-demo
-[ClickStack]: https://github.com/ClickHouse/opentelemetry-demo
-[Coralogix]: https://coralogix.com/blog/configure-otel-demo-send-telemetry-data-coralogix
-[Dash0]: https://github.com/dash0hq/opentelemetry-demo
-[Datadog]: https://docs.datadoghq.com/opentelemetry/guide/otel_demo_to_datadog
-[Dynatrace]: https://www.dynatrace.com/news/blog/opentelemetry-demo-application-with-dynatrace/
-[Elastic]: https://github.com/elastic/opentelemetry-demo
-[Google Cloud]: https://github.com/GoogleCloudPlatform/opentelemetry-demo
-[Grafana Labs]: https://github.com/grafana/opentelemetry-demo
-[Guance]: https://github.com/GuanceCloud/opentelemetry-demo
-[Honeycomb.io]: https://github.com/honeycombio/opentelemetry-demo
-[Instana]: https://github.com/instana/opentelemetry-demo
-[Kloudfuse]: https://github.com/kloudfuse/opentelemetry-demo
-[Kopai]: https://github.com/kopai-app/opentelemetry-demo/tree/main/kopai
-[Last9]: https://last9.io/docs/integrations-opentelemetry-demo/
-[Liatrio]: https://github.com/liatrio/opentelemetry-demo
-[Logz.io]: https://logz.io/learn/how-to-run-opentelemetry-demo-with-logz-io/
-[New Relic]: https://github.com/newrelic/opentelemetry-demo
-[Oodle]: https://blog.oodle.ai/meet-oodle-unified-and-ai-native-observability/
-[OpenSearch]: https://github.com/opensearch-project/opentelemetry-demo
-[OpenObserve]: https://openobserve.ai/blog/opentelemetry-astronomy-shop-demo/
-[Oracle]: https://github.com/oracle-quickstart/oci-o11y-solutions/blob/main/knowledge-content/opentelemetry-demo
-[Parseable]: https://www.parseable.com/blog/open-telemetry-demo-with-parseable-a-complete-observability-setup
-[Sentry]: https://github.com/getsentry/opentelemetry-demo
-[ServiceNow Cloud Observability]: https://docs.lightstep.com/otel/quick-start-operator#send-data-from-the-opentelemetry-demo
-[SigNoz]: https://signoz.io/blog/opentelemetry-demo/
-[Splunk]: https://github.com/signalfx/opentelemetry-demo
-[Sumo Logic]: https://www.sumologic.com/blog/common-opentelemetry-demo-application/
-[TelemetryHub]: https://github.com/TelemetryHub/opentelemetry-demo/tree/telemetryhub-backend
-[Teletrace]: https://github.com/teletrace/opentelemetry-demo
-[Tinybird]: https://github.com/tinybirdco/opentelemetry-demo
-[Tracetest]: https://github.com/kubeshop/opentelemetry-demo
-[Tsuga]: https://github.com/tsuga-dev/opentelemetry-demo
-[Uptrace]: https://github.com/uptrace/uptrace/tree/master/example/opentelemetry-demo
-[VictoriaMetrics]: https://github.com/VictoriaMetrics-Community/opentelemetry-demo
+you can run the whole pipeline (Week2 + Week3) with one copy-paste block:
+
+```powershell
+cd root file location
+
+# Week 2: export traces/logs
+python scripts\export_signoz.py
+
+# Week 3: build features (v1 + v2)
+python scripts\build_features_v2.py
+
+# Quick checks
+dir datasets\exports\traces
+dir datasets\exports\logs
+dir datasets\service_features_v2.csv
+
+# Show aligned rows (should not be empty if alignment works)
+Import-Csv datasets\service_features_v2.csv |
+  Where-Object { [int]$_.aligned_trace_span_count -gt 0 } |
+  Select-Object -First 20

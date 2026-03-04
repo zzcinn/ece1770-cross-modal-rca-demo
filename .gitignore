@@ -1,22 +1,15 @@
-# Node / Next
-node_modules/
-.next/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+# Python
+__pycache__/
+*.pyc
 
-# env / secrets
+# Secrets
 .env
-.env.*
-*.pem
-*.key
+*.env
 
-# OS / IDE
+# Generated exports (VERY LARGE) - do NOT commit
+datasets/exports/
+datasets/exports/**
+
+# Optional: local OS noise
 .DS_Store
 Thumbs.db
-.vscode/
-.idea/
-
-# Docker
-**/.docker/
-

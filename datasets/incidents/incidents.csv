@@ -1,0 +1,4 @@
+incident_id,start_utc,end_utc,root_service,fault_type,notes,example_trace_id,example_span_id,log_keywords
+inc001,2026-03-03 21:38:00,2026-03-03 21:42:00,checkout,service_down,Stop checkout for 60s,9a5aa8438b6123750168d5b4cde117e0,a5b6579f0f69952c,POST /api/checkout 500 via_upstream
+inc002,2026-03-03 21:51:00,2026-03-03 21:52:00,payment,service_down,Stop payment for 60s,bf5db2adc3d6df53154eb8fec4bde06f,780bfc217c162ad9,POST /api/checkout 500 via_upstream
+inc003,2026-03-03 22:01:00,2026-03-03 22:02:00,product-catalog,service_down,Stop product-catalog for 60s,d0e199d55ec1fbd56fdf06b753a4cc4e,b2144c577f10094f,GET /api/products/* 500 via_upstream
