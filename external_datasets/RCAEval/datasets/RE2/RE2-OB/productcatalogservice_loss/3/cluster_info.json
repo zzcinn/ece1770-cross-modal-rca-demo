@@ -1,0 +1,434 @@
+{
+    "1": {
+        "template": "adservice received ad request (context words=<:CONTEXT:>)",
+        "container": [
+            "adservice"
+        ]
+    },
+    "2": {
+        "template": "frontend request complete",
+        "container": [
+            "frontend"
+        ]
+    },
+    "3": {
+        "template": "frontend request started",
+        "container": [
+            "frontend"
+        ]
+    },
+    "4": {
+        "template": "frontend view user cart",
+        "container": [
+            "frontend"
+        ]
+    },
+    "5": {
+        "template": "currencyservice Getting supported currencies...",
+        "container": [
+            "currencyservice"
+        ]
+    },
+    "6": {
+        "template": "frontend serving product page",
+        "container": [
+            "frontend"
+        ]
+    },
+    "7": {
+        "template": "cartservice GetCartAsync called with userId=<:USERID:>",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "8": {
+        "template": "recommendationservice [Recv ListRecommendations] product ids=<:[PRODUCT IDS]:>",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "9": {
+        "template": "currencyservice conversion request successful",
+        "container": [
+            "currencyservice"
+        ]
+    },
+    "10": {
+        "template": "shippingservice [GetQuote] received request",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "11": {
+        "template": "shippingservice [GetQuote] completed request",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "12": {
+        "template": "frontend adding to cart",
+        "container": [
+            "frontend"
+        ]
+    },
+    "13": {
+        "template": "cartservice AddItemAsync called with userId=<:USERID:>, productId=<:PRODUCT ID:>, quantity=<:QUANTITY:>",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "14": {
+        "template": "frontend placing order",
+        "container": [
+            "frontend"
+        ]
+    },
+    "15": {
+        "template": "checkoutservice [PlaceOrder] user id=\"<:USERID:>\" user currency=<:CUR:>",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "16": {
+        "template": "paymentservice PaymentService#Charge invoked with request<:ITEM:>",
+        "container": [
+            "paymentservice"
+        ]
+    },
+    "17": {
+        "template": "paymentservice Transaction processed: visa ending <:NUM:> Amount:<:MONEY:>",
+        "container": [
+            "paymentservice"
+        ]
+    },
+    "18": {
+        "template": "checkoutservice payment went through (transaction id<:TRANSACTION ID:>",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "19": {
+        "template": "shippingservice [ShipOrder] received request",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "20": {
+        "template": "shippingservice [ShipOrder] completed request",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "21": {
+        "template": "cartservice EmptyCartAsync called with userId=<:USERID:>",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "22": {
+        "template": "emailservice A request to send order confirmation email to someone@example.com has been received.",
+        "container": [
+            "emailservice"
+        ]
+    },
+    "23": {
+        "template": "checkoutservice order confirmation email sent to \"someone@example.com\"",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "24": {
+        "template": "frontend order placed",
+        "container": [
+            "frontend"
+        ]
+    },
+    "25": {
+        "template": "frontend home",
+        "container": [
+            "frontend"
+        ]
+    },
+    "26": {
+        "template": "frontend env platform is either empty or invalid",
+        "container": [
+            "frontend"
+        ]
+    },
+    "27": {
+        "template": "frontend Detected Google metadata server: [<:IP:>], setting ENV PLATFORM to GCP.",
+        "container": [
+            "frontend"
+        ]
+    },
+    "28": {
+        "template": "frontend ENV PLATFORM is: gcp",
+        "container": [
+            "frontend"
+        ]
+    },
+    "29": {
+        "template": "frontend setting currency",
+        "container": [
+            "frontend"
+        ]
+    },
+    "30": {
+        "template": "cartservice Checking CartService Health",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "31": {
+        "template": "productcatalogservice <:NUM:>/<:NUM:>/<:NUM:> <:NUM:>:<:NUM:>:<:NUM:> traces export: context deadline exceeded: rpc error: code = DeadlineExceeded desc = context deadline exceeded",
+        "container": [
+            "productcatalogservice"
+        ]
+    },
+    "32": {
+        "template": "frontend failed to get product recommendations rpc error: code = Unavailable desc = no healthy upstream",
+        "container": [
+            "frontend"
+        ]
+    },
+    "33": {
+        "template": "recommendationservice initializing recommendationservice",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "34": {
+        "template": "recommendationservice Profiler disabled.",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "35": {
+        "template": "recommendationservice product catalog address: productcatalogservice:<:NUM:>",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "36": {
+        "template": "recommendationservice listening on port: <:NUM:>",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "37": {
+        "template": "productcatalogservice Profiling disabled.",
+        "container": [
+            "productcatalogservice"
+        ]
+    },
+    "38": {
+        "template": "productcatalogservice starting grpc server at :<:NUM:>",
+        "container": [
+            "productcatalogservice"
+        ]
+    },
+    "39": {
+        "template": "productcatalogservice successfully parsed product catalog json",
+        "container": [
+            "productcatalogservice"
+        ]
+    },
+    "40": {
+        "template": "frontend failed to get product recommendations failed to get recommended product info (#LS4PSXUNUM): rpc error: code = Unavailable desc = no healthy upstream",
+        "container": [
+            "frontend"
+        ]
+    },
+    "41": {
+        "template": "frontend request error could not retrieve product #2ZYFJ3GM2N: rpc error: code = Unavailable desc = no healthy upstream",
+        "container": [
+            "frontend"
+        ]
+    },
+    "42": {
+        "template": "frontend request error could not retrieve products: rpc error: code = Unavailable desc = no healthy upstream",
+        "container": [
+            "frontend"
+        ]
+    },
+    "43": {
+        "template": "frontend request error failed to complete the order: rpc error: code = Internal desc = failed to prepare order: failed to get product #\"2ZYFJ3GM2N\"",
+        "container": [
+            "frontend"
+        ]
+    },
+    "44": {
+        "template": "recommendationservice Traceback (most recent call last):",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "45": {
+        "template": "recommendationservice File \"/usr/local/lib/python3.<:NUM:>/site-packages/grpc/ server.py\", line <:NUM:>, in call behavior",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "46": {
+        "template": "recommendationservice response or iterator = behavior(argument, context)",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "47": {
+        "template": "recommendationservice File \"/usr/local/lib/python3.<:NUM:>/site-packages/opentelemetry/instrumentation/grpc/ server.py\", line <:NUM:>, in telemetry interceptor",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "48": {
+        "template": "recommendationservice raise error",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "49": {
+        "template": "recommendationservice return behavior(request or iterator, context)",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "50": {
+        "template": "recommendationservice File \"/recommendationservice/recommendation server.py\", line <:NUM:>, in ListRecommendations",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "51": {
+        "template": "recommendationservice cat response = product catalog stub.ListProducts(demo pb2.Empty())",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "52": {
+        "template": "recommendationservice File \"/usr/local/lib/python3.<:NUM:>/site-packages/opentelemetry/instrumentation/grpc/grpcext/ interceptor.py\", line <:NUM:>, in call",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "53": {
+        "template": "recommendationservice return self. interceptor.intercept unary(",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "54": {
+        "template": "recommendationservice File \"/usr/local/lib/python3.<:NUM:>/site-packages/opentelemetry/instrumentation/grpc/ client.py\", line <:NUM:>, in intercept unary",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "55": {
+        "template": "recommendationservice return self. intercept(request, metadata, client info, invoker)",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "56": {
+        "template": "recommendationservice File \"/usr/local/lib/python3.<:NUM:>/site-packages/opentelemetry/instrumentation/grpc/ client.py\", line <:NUM:>, in intercept",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "57": {
+        "template": "recommendationservice raise exc",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "58": {
+        "template": "recommendationservice result = invoker(request, metadata)",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "59": {
+        "template": "recommendationservice File \"/usr/local/lib/python3.<:NUM:>/site-packages/opentelemetry/instrumentation/grpc/grpcext/ interceptor.py\", line <:NUM:>, in invoker",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "60": {
+        "template": "recommendationservice return self. base callable(",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "61": {
+        "template": "recommendationservice File \"/usr/local/lib/python3.<:NUM:>/site-packages/grpc/ channel.py\", line <:NUM:>, in call",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "62": {
+        "template": "recommendationservice return end unary response blocking(state, call, False, None)",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "63": {
+        "template": "recommendationservice File \"/usr/local/lib/python3.<:NUM:>/site-packages/grpc/ channel.py\", line <:NUM:>, in end unary response blocking",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "64": {
+        "template": "recommendationservice raise InactiveRpcError(state) # pytype: disable=not-instantiable",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "65": {
+        "template": "recommendationservice grpc. channel. InactiveRpcError: < InactiveRpcError of RPC that terminated with:",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "66": {
+        "template": "recommendationservice status = StatusCode.UNAVAILABLE",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "67": {
+        "template": "recommendationservice details = \"no healthy upstream\"",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "68": {
+        "template": "recommendationservice debug error string = \"UNKNOWN:Error received from peer {created time:\"<:NUM:>-<:NUM:>-20T02:<:NUM:>:<:NUM:>.<:NUM:>+<:NUM:>:<:NUM:>\", grpc status:<:NUM:>, grpc message:\"no healthy upstream\"}\"",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "69": {
+        "template": "recommendationservice >",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "70": {
+        "template": "frontend failed to get product recommendations rpc error: code = Unknown desc = Exception calling application: < InactiveRpcError of RPC that terminated with: status = StatusCode.UNAVAILABLE details = \"no healthy upstream\" debug error string = \"UNKNOWN:Error received from peer {created time:\"<:NUM:>-<:NUM:>-20T02:<:NUM:>:<:NUM:>.<:NUM:>+<:NUM:>:<:NUM:>\", grpc status:<:NUM:>, grpc message:\"no healthy upstream\"}\" >",
+        "container": [
+            "frontend"
+        ]
+    },
+    "71": {
+        "template": "recommendationservice debug error string = \"UNKNOWN:Error received from peer {grpc message:\"no healthy upstream\", grpc status:<:NUM:>, created time:\"<:NUM:>-<:NUM:>-20T02:<:NUM:>:<:NUM:>.<:NUM:>+<:NUM:>:<:NUM:>\"}\"",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "72": {
+        "template": "frontend failed to get product recommendations rpc error: code = Unknown desc = Exception calling application: < InactiveRpcError of RPC that terminated with: status = StatusCode.UNAVAILABLE details = \"no healthy upstream\" debug error string = \"UNKNOWN:Error received from peer {grpc message:\"no healthy upstream\", grpc status:<:NUM:>, created time:\"<:NUM:>-<:NUM:>-20T02:<:NUM:>:<:NUM:>.<:NUM:>+<:NUM:>:<:NUM:>\"}\" >",
+        "container": [
+            "frontend"
+        ]
+    }
+}

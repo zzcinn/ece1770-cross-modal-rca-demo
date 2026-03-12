@@ -1,0 +1,212 @@
+{
+    "1": {
+        "template": "currencyservice Getting supported currencies...",
+        "container": [
+            "currencyservice"
+        ]
+    },
+    "2": {
+        "template": "cartservice GetCartAsync called with userId=<:USERID:>",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "3": {
+        "template": "currencyservice conversion request successful",
+        "container": [
+            "currencyservice"
+        ]
+    },
+    "4": {
+        "template": "recommendationservice [Recv ListRecommendations] product ids=<:[PRODUCT IDS]:>",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "5": {
+        "template": "adservice received ad request (context words=<:CONTEXT:>)",
+        "container": [
+            "adservice"
+        ]
+    },
+    "6": {
+        "template": "frontend request complete",
+        "container": [
+            "frontend"
+        ]
+    },
+    "7": {
+        "template": "frontend request started",
+        "container": [
+            "frontend"
+        ]
+    },
+    "8": {
+        "template": "frontend serving product page",
+        "container": [
+            "frontend"
+        ]
+    },
+    "9": {
+        "template": "frontend setting currency",
+        "container": [
+            "frontend"
+        ]
+    },
+    "10": {
+        "template": "frontend home",
+        "container": [
+            "frontend"
+        ]
+    },
+    "11": {
+        "template": "frontend env platform is either empty or invalid",
+        "container": [
+            "frontend"
+        ]
+    },
+    "12": {
+        "template": "frontend Detected Google metadata server: [<:IP:>], setting ENV PLATFORM to GCP.",
+        "container": [
+            "frontend"
+        ]
+    },
+    "13": {
+        "template": "frontend ENV PLATFORM is: gcp",
+        "container": [
+            "frontend"
+        ]
+    },
+    "14": {
+        "template": "frontend adding to cart",
+        "container": [
+            "frontend"
+        ]
+    },
+    "15": {
+        "template": "cartservice AddItemAsync called with userId=<:USERID:>, productId=<:PRODUCT ID:>, quantity=<:QUANTITY:>",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "16": {
+        "template": "frontend view user cart",
+        "container": [
+            "frontend"
+        ]
+    },
+    "17": {
+        "template": "shippingservice [GetQuote] received request",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "18": {
+        "template": "shippingservice [GetQuote] completed request",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "19": {
+        "template": "cartservice Checking CartService Health",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "20": {
+        "template": "frontend placing order",
+        "container": [
+            "frontend"
+        ]
+    },
+    "21": {
+        "template": "checkoutservice [PlaceOrder] user id=\"<:USERID:>\" user currency=<:CUR:>",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "22": {
+        "template": "paymentservice PaymentService#Charge invoked with request<:ITEM:>",
+        "container": [
+            "paymentservice"
+        ]
+    },
+    "23": {
+        "template": "paymentservice Transaction processed: visa ending <:NUM:> Amount:<:MONEY:>",
+        "container": [
+            "paymentservice"
+        ]
+    },
+    "24": {
+        "template": "checkoutservice payment went through (transaction id<:TRANSACTION ID:>",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "25": {
+        "template": "shippingservice [ShipOrder] received request",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "26": {
+        "template": "shippingservice [ShipOrder] completed request",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "27": {
+        "template": "cartservice EmptyCartAsync called with userId=<:USERID:>",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "28": {
+        "template": "emailservice A request to send order confirmation email to someone@example.com has been received.",
+        "container": [
+            "emailservice"
+        ]
+    },
+    "29": {
+        "template": "checkoutservice order confirmation email sent to \"someone@example.com\"",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "30": {
+        "template": "frontend order placed",
+        "container": [
+            "frontend"
+        ]
+    },
+    "31": {
+        "template": "frontend request error failed to complete the order: rpc error: code = Unavailable desc = upstream connect error or disconnect/reset before headers. reset reason: remote connection failure, transport failure reason: delayed connect error: <:NUM:>",
+        "container": [
+            "frontend"
+        ]
+    },
+    "32": {
+        "template": "checkoutservice Tracing enabled.",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "33": {
+        "template": "checkoutservice Profiling disabled.",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "34": {
+        "template": "checkoutservice service config: &{productCatalogSvcAddr:productcatalogservice:<:NUM:> productCatalogSvcConn:<:HEX:> cartSvcAddr:cartservice:<:NUM:> cartSvcConn:<:HEX:> currencySvcAddr:currencyservice:<:NUM:> currencySvcConn:<:HEX:> shippingSvcAddr:shippingservice:<:NUM:> shippingSvcConn:<:HEX:> emailSvcAddr:emailservice:<:NUM:> emailSvcConn:<:HEX:> paymentSvcAddr:paymentservice:<:NUM:> paymentSvcConn:<:HEX:>}",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "35": {
+        "template": "checkoutservice starting to listen on tcp: \"[::]:<:NUM:>\"",
+        "container": [
+            "checkoutservice"
+        ]
+    }
+}

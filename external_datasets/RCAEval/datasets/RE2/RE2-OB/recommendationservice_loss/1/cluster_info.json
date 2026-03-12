@@ -1,0 +1,392 @@
+{
+    "1": {
+        "template": "currencyservice Getting supported currencies...",
+        "container": [
+            "currencyservice"
+        ]
+    },
+    "2": {
+        "template": "currencyservice conversion request successful",
+        "container": [
+            "currencyservice"
+        ]
+    },
+    "3": {
+        "template": "cartservice GetCartAsync called with userId=<:USERID:>",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "4": {
+        "template": "frontend request started",
+        "container": [
+            "frontend"
+        ]
+    },
+    "5": {
+        "template": "frontend view user cart",
+        "container": [
+            "frontend"
+        ]
+    },
+    "6": {
+        "template": "frontend request complete",
+        "container": [
+            "frontend"
+        ]
+    },
+    "7": {
+        "template": "frontend placing order",
+        "container": [
+            "frontend"
+        ]
+    },
+    "8": {
+        "template": "checkoutservice [PlaceOrder] user id=\"<:USERID:>\" user currency=<:CUR:>",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "9": {
+        "template": "recommendationservice [Recv ListRecommendations] product ids=<:[PRODUCT IDS]:>",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "10": {
+        "template": "shippingservice [GetQuote] received request",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "11": {
+        "template": "shippingservice [GetQuote] completed request",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "12": {
+        "template": "frontend serving product page",
+        "container": [
+            "frontend"
+        ]
+    },
+    "13": {
+        "template": "paymentservice PaymentService#Charge invoked with request<:ITEM:>",
+        "container": [
+            "paymentservice"
+        ]
+    },
+    "14": {
+        "template": "paymentservice Transaction processed: visa ending <:NUM:> Amount:<:MONEY:>",
+        "container": [
+            "paymentservice"
+        ]
+    },
+    "15": {
+        "template": "checkoutservice payment went through (transaction id<:TRANSACTION ID:>",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "16": {
+        "template": "shippingservice [ShipOrder] received request",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "17": {
+        "template": "shippingservice [ShipOrder] completed request",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "18": {
+        "template": "cartservice EmptyCartAsync called with userId=<:USERID:>",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "19": {
+        "template": "emailservice A request to send order confirmation email to someone@example.com has been received.",
+        "container": [
+            "emailservice"
+        ]
+    },
+    "20": {
+        "template": "checkoutservice order confirmation email sent to \"someone@example.com\"",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "21": {
+        "template": "frontend order placed",
+        "container": [
+            "frontend"
+        ]
+    },
+    "22": {
+        "template": "frontend setting currency",
+        "container": [
+            "frontend"
+        ]
+    },
+    "23": {
+        "template": "frontend home",
+        "container": [
+            "frontend"
+        ]
+    },
+    "24": {
+        "template": "adservice received ad request (context words=<:CONTEXT:>)",
+        "container": [
+            "adservice"
+        ]
+    },
+    "25": {
+        "template": "frontend env platform is either empty or invalid",
+        "container": [
+            "frontend"
+        ]
+    },
+    "26": {
+        "template": "frontend Detected Google metadata server: [<:IP:>], setting ENV PLATFORM to GCP.",
+        "container": [
+            "frontend"
+        ]
+    },
+    "27": {
+        "template": "frontend ENV PLATFORM is: gcp",
+        "container": [
+            "frontend"
+        ]
+    },
+    "28": {
+        "template": "frontend adding to cart",
+        "container": [
+            "frontend"
+        ]
+    },
+    "29": {
+        "template": "cartservice AddItemAsync called with userId=<:USERID:>, productId=<:PRODUCT ID:>, quantity=<:QUANTITY:>",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "30": {
+        "template": "cartservice Checking CartService Health",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "31": {
+        "template": "frontend failed to get product recommendations rpc error: code = Unavailable desc = no healthy upstream",
+        "container": [
+            "frontend"
+        ]
+    },
+    "32": {
+        "template": "recommendationservice Transient error StatusCode.DEADLINE EXCEEDED encountered while exporting traces to jaeger-collector.telemetry:<:NUM:>, retrying in 1s.",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "33": {
+        "template": "frontend failed to get product recommendations rpc error: code = Unavailable desc = upstream connect error or disconnect/reset before headers. reset reason: remote connection failure, transport failure reason: delayed connect error: <:NUM:>",
+        "container": [
+            "frontend"
+        ]
+    },
+    "34": {
+        "template": "recommendationservice initializing recommendationservice",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "35": {
+        "template": "recommendationservice Profiler disabled.",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "36": {
+        "template": "recommendationservice product catalog address: productcatalogservice:<:NUM:>",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "37": {
+        "template": "recommendationservice listening on port: <:NUM:>",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "38": {
+        "template": "frontend failed to retrieve ads failed to get ads: rpc error: code = DeadlineExceeded desc = context deadline exceeded",
+        "container": [
+            "frontend"
+        ]
+    },
+    "39": {
+        "template": "frontend request error could not retrieve currencies: rpc error: code = Unavailable desc = no healthy upstream",
+        "container": [
+            "frontend"
+        ]
+    },
+    "40": {
+        "template": "frontend request error failed to convert currency: rpc error: code = Unavailable desc = no healthy upstream",
+        "container": [
+            "frontend"
+        ]
+    },
+    "41": {
+        "template": "frontend request error failed to get shipping quote: failed to convert currency for shipping cost: rpc error: code = Unavailable desc = no healthy upstream",
+        "container": [
+            "frontend"
+        ]
+    },
+    "42": {
+        "template": "frontend request error failed to complete the order: rpc error: code = Internal desc = failed to prepare order: failed to convert price of \"LS4PSXUNUM\" to USD",
+        "container": [
+            "frontend"
+        ]
+    },
+    "43": {
+        "template": "shippingservice Tracing enabled, but temporarily unavailable",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "44": {
+        "template": "shippingservice See https://github.com/GoogleCloudPlatform/microservices-demo/issues/<:NUM:> for more info.",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "45": {
+        "template": "shippingservice Profiling disabled.",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "46": {
+        "template": "shippingservice Stats enabled, but temporarily unavailable",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "47": {
+        "template": "shippingservice Shipping Service listening on port :<:NUM:>",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "48": {
+        "template": "paymentservice Profiler disabled.",
+        "container": [
+            "paymentservice"
+        ]
+    },
+    "49": {
+        "template": "currencyservice Profiler disabled.",
+        "container": [
+            "currencyservice"
+        ]
+    },
+    "50": {
+        "template": "paymentservice Tracing enabled.",
+        "container": [
+            "paymentservice"
+        ]
+    },
+    "51": {
+        "template": "paymentservice PaymentService gRPC server started on port <:NUM:>",
+        "container": [
+            "paymentservice"
+        ]
+    },
+    "52": {
+        "template": "currencyservice Tracing enabled.",
+        "container": [
+            "currencyservice"
+        ]
+    },
+    "53": {
+        "template": "currencyservice Starting gRPC server on port <:NUM:>...",
+        "container": [
+            "currencyservice"
+        ]
+    },
+    "54": {
+        "template": "currencyservice CurrencyService gRPC server started on port <:NUM:>",
+        "container": [
+            "currencyservice"
+        ]
+    },
+    "55": {
+        "template": "cartservice info: Microsoft.Hosting.Lifetime[<:NUM:>]",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "56": {
+        "template": "cartservice Application is shutting down...",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "57": {
+        "template": "frontend request error failed to complete the order: rpc error: code = Internal desc = cart failure: failed to get user cart during checkout: rpc error: code = Unavailable desc = no healthy upstream",
+        "container": [
+            "frontend"
+        ]
+    },
+    "58": {
+        "template": "productcatalogservice Profiling disabled.",
+        "container": [
+            "productcatalogservice"
+        ]
+    },
+    "59": {
+        "template": "productcatalogservice starting grpc server at :<:NUM:>",
+        "container": [
+            "productcatalogservice"
+        ]
+    },
+    "60": {
+        "template": "productcatalogservice successfully parsed product catalog json",
+        "container": [
+            "productcatalogservice"
+        ]
+    },
+    "61": {
+        "template": "cartservice Now listening on: http://[::]:<:NUM:>",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "62": {
+        "template": "cartservice Application started. Press Ctrl+C to shut down.",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "63": {
+        "template": "cartservice Hosting environment: Production",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "64": {
+        "template": "cartservice Content root path: /app",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "65": {
+        "template": "frontend request error failed to add to cart: rpc error: code = Unavailable desc = no healthy upstream",
+        "container": [
+            "frontend"
+        ]
+    }
+}

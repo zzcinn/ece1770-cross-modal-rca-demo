@@ -1,0 +1,224 @@
+{
+    "1": {
+        "template": "cartservice GetCartAsync called with userId=<:USERID:>",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "2": {
+        "template": "currencyservice conversion request successful",
+        "container": [
+            "currencyservice"
+        ]
+    },
+    "3": {
+        "template": "recommendationservice [Recv ListRecommendations] product ids=<:[PRODUCT IDS]:>",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "4": {
+        "template": "adservice received ad request (context words=<:CONTEXT:>)",
+        "container": [
+            "adservice"
+        ]
+    },
+    "5": {
+        "template": "frontend request complete",
+        "container": [
+            "frontend"
+        ]
+    },
+    "6": {
+        "template": "frontend env platform is either empty or invalid",
+        "container": [
+            "frontend"
+        ]
+    },
+    "7": {
+        "template": "frontend request started",
+        "container": [
+            "frontend"
+        ]
+    },
+    "8": {
+        "template": "frontend adding to cart",
+        "container": [
+            "frontend"
+        ]
+    },
+    "9": {
+        "template": "frontend Detected Google metadata server: [<:IP:>], setting ENV PLATFORM to GCP.",
+        "container": [
+            "frontend"
+        ]
+    },
+    "10": {
+        "template": "frontend ENV PLATFORM is: gcp",
+        "container": [
+            "frontend"
+        ]
+    },
+    "11": {
+        "template": "cartservice AddItemAsync called with userId=<:USERID:>, productId=<:PRODUCT ID:>, quantity=<:QUANTITY:>",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "12": {
+        "template": "frontend serving product page",
+        "container": [
+            "frontend"
+        ]
+    },
+    "13": {
+        "template": "frontend view user cart",
+        "container": [
+            "frontend"
+        ]
+    },
+    "14": {
+        "template": "currencyservice Getting supported currencies...",
+        "container": [
+            "currencyservice"
+        ]
+    },
+    "15": {
+        "template": "shippingservice [GetQuote] received request",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "16": {
+        "template": "shippingservice [GetQuote] completed request",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "17": {
+        "template": "frontend placing order",
+        "container": [
+            "frontend"
+        ]
+    },
+    "18": {
+        "template": "checkoutservice [PlaceOrder] user id=\"<:USERID:>\" user currency=<:CUR:>",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "19": {
+        "template": "frontend setting currency",
+        "container": [
+            "frontend"
+        ]
+    },
+    "20": {
+        "template": "frontend home",
+        "container": [
+            "frontend"
+        ]
+    },
+    "21": {
+        "template": "paymentservice PaymentService#Charge invoked with request<:ITEM:>",
+        "container": [
+            "paymentservice"
+        ]
+    },
+    "22": {
+        "template": "paymentservice Transaction processed: visa ending <:NUM:> Amount:<:MONEY:>",
+        "container": [
+            "paymentservice"
+        ]
+    },
+    "23": {
+        "template": "checkoutservice payment went through (transaction id<:TRANSACTION ID:>",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "24": {
+        "template": "shippingservice [ShipOrder] received request",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "25": {
+        "template": "shippingservice [ShipOrder] completed request",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "26": {
+        "template": "cartservice EmptyCartAsync called with userId=<:USERID:>",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "27": {
+        "template": "emailservice A request to send order confirmation email to someone@example.com has been received.",
+        "container": [
+            "emailservice"
+        ]
+    },
+    "28": {
+        "template": "checkoutservice order confirmation email sent to \"someone@example.com\"",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "29": {
+        "template": "frontend order placed",
+        "container": [
+            "frontend"
+        ]
+    },
+    "30": {
+        "template": "cartservice Checking CartService Health",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "31": {
+        "template": "frontend failed to retrieve ads failed to get ads: rpc error: code = DeadlineExceeded desc = context deadline exceeded",
+        "container": [
+            "frontend"
+        ]
+    },
+    "32": {
+        "template": "frontend request error could not retrieve currencies: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp: lookup currencyservice on <:IP:>:<:NUM:>: no such host\"",
+        "container": [
+            "frontend"
+        ]
+    },
+    "33": {
+        "template": "frontend request error failed to complete the order: rpc error: code = Internal desc = cart failure: failed to get user cart during checkout: rpc error: code = Unavailable desc = upstream connect error or disconnect/reset before headers. reset reason: connection timeout",
+        "container": [
+            "frontend"
+        ]
+    },
+    "34": {
+        "template": "cartservice info: Microsoft.Hosting.Lifetime[<:NUM:>]",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "35": {
+        "template": "cartservice Application is shutting down...",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "36": {
+        "template": "adservice *** shutting down gRPC ads server since JVM is shutting down",
+        "container": [
+            "adservice"
+        ]
+    },
+    "37": {
+        "template": "adservice *** server shut down",
+        "container": [
+            "adservice"
+        ]
+    }
+}

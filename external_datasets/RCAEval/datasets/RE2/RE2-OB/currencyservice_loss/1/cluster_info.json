@@ -1,0 +1,284 @@
+{
+    "1": {
+        "template": "currencyservice conversion request successful",
+        "container": [
+            "currencyservice"
+        ]
+    },
+    "2": {
+        "template": "frontend request started",
+        "container": [
+            "frontend"
+        ]
+    },
+    "3": {
+        "template": "frontend view user cart",
+        "container": [
+            "frontend"
+        ]
+    },
+    "4": {
+        "template": "shippingservice [GetQuote] received request",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "5": {
+        "template": "shippingservice [GetQuote] completed request",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "6": {
+        "template": "frontend serving product page",
+        "container": [
+            "frontend"
+        ]
+    },
+    "7": {
+        "template": "currencyservice Getting supported currencies...",
+        "container": [
+            "currencyservice"
+        ]
+    },
+    "8": {
+        "template": "cartservice GetCartAsync called with userId=<:USERID:>",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "9": {
+        "template": "paymentservice PaymentService#Charge invoked with request<:ITEM:>",
+        "container": [
+            "paymentservice"
+        ]
+    },
+    "10": {
+        "template": "paymentservice Transaction processed: visa ending <:NUM:> Amount:<:MONEY:>",
+        "container": [
+            "paymentservice"
+        ]
+    },
+    "11": {
+        "template": "checkoutservice payment went through (transaction id<:TRANSACTION ID:>",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "12": {
+        "template": "shippingservice [ShipOrder] received request",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "13": {
+        "template": "shippingservice [ShipOrder] completed request",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "14": {
+        "template": "cartservice EmptyCartAsync called with userId=<:USERID:>",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "15": {
+        "template": "recommendationservice [Recv ListRecommendations] product ids=<:[PRODUCT IDS]:>",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "16": {
+        "template": "emailservice A request to send order confirmation email to someone@example.com has been received.",
+        "container": [
+            "emailservice"
+        ]
+    },
+    "17": {
+        "template": "checkoutservice order confirmation email sent to \"someone@example.com\"",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "18": {
+        "template": "frontend order placed",
+        "container": [
+            "frontend"
+        ]
+    },
+    "19": {
+        "template": "frontend request complete",
+        "container": [
+            "frontend"
+        ]
+    },
+    "20": {
+        "template": "adservice received ad request (context words=<:CONTEXT:>)",
+        "container": [
+            "adservice"
+        ]
+    },
+    "21": {
+        "template": "frontend env platform is either empty or invalid",
+        "container": [
+            "frontend"
+        ]
+    },
+    "22": {
+        "template": "frontend Detected Google metadata server: [<:IP:>], setting ENV PLATFORM to GCP.",
+        "container": [
+            "frontend"
+        ]
+    },
+    "23": {
+        "template": "frontend ENV PLATFORM is: gcp",
+        "container": [
+            "frontend"
+        ]
+    },
+    "24": {
+        "template": "frontend adding to cart",
+        "container": [
+            "frontend"
+        ]
+    },
+    "25": {
+        "template": "cartservice AddItemAsync called with userId=<:USERID:>, productId=<:PRODUCT ID:>, quantity=<:QUANTITY:>",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "26": {
+        "template": "frontend placing order",
+        "container": [
+            "frontend"
+        ]
+    },
+    "27": {
+        "template": "checkoutservice [PlaceOrder] user id=\"<:USERID:>\" user currency=<:CUR:>",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "28": {
+        "template": "frontend setting currency",
+        "container": [
+            "frontend"
+        ]
+    },
+    "29": {
+        "template": "frontend home",
+        "container": [
+            "frontend"
+        ]
+    },
+    "30": {
+        "template": "cartservice Checking CartService Health",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "31": {
+        "template": "currencyservice Profiler disabled.",
+        "container": [
+            "currencyservice"
+        ]
+    },
+    "32": {
+        "template": "frontend request error could not retrieve currencies: rpc error: code = Unavailable desc = no healthy upstream",
+        "container": [
+            "frontend"
+        ]
+    },
+    "33": {
+        "template": "frontend request error failed to do currency conversion for product LS4PSXUNUM: rpc error: code = Unavailable desc = no healthy upstream",
+        "container": [
+            "frontend"
+        ]
+    },
+    "34": {
+        "template": "frontend request error could not convert currency for product #0PUK6V6EV0: rpc error: code = Unavailable desc = no healthy upstream",
+        "container": [
+            "frontend"
+        ]
+    },
+    "35": {
+        "template": "frontend request error failed to convert currency: rpc error: code = Unavailable desc = no healthy upstream",
+        "container": [
+            "frontend"
+        ]
+    },
+    "36": {
+        "template": "frontend request error failed to get shipping quote: failed to convert currency for shipping cost: rpc error: code = Unavailable desc = no healthy upstream",
+        "container": [
+            "frontend"
+        ]
+    },
+    "37": {
+        "template": "frontend request error failed to complete the order: rpc error: code = Internal desc = failed to prepare order: failed to convert price of \"9SIQT8TOJO\" to USD",
+        "container": [
+            "frontend"
+        ]
+    },
+    "38": {
+        "template": "currencyservice Tracing enabled.",
+        "container": [
+            "currencyservice"
+        ]
+    },
+    "39": {
+        "template": "currencyservice Starting gRPC server on port <:NUM:>...",
+        "container": [
+            "currencyservice"
+        ]
+    },
+    "40": {
+        "template": "currencyservice CurrencyService gRPC server started on port <:NUM:>",
+        "container": [
+            "currencyservice"
+        ]
+    },
+    "41": {
+        "template": "frontend request error could not convert currency for product #L9ECAV7KIM: rpc error: code = Internal desc = stream terminated by RST STREAM with error code: NO ERROR",
+        "container": [
+            "frontend"
+        ]
+    },
+    "42": {
+        "template": "frontend request error could not retrieve currencies: rpc error: code = Internal desc = stream terminated by RST STREAM with error code: NO ERROR",
+        "container": [
+            "frontend"
+        ]
+    },
+    "43": {
+        "template": "frontend request error failed to do currency conversion for product 0PUK6V6EV0: rpc error: code = Internal desc = stream terminated by RST STREAM with error code: NO ERROR",
+        "container": [
+            "frontend"
+        ]
+    },
+    "44": {
+        "template": "frontend request error could not retrieve currencies: rpc error: code = Unavailable desc = upstream connect error or disconnect/reset before headers. reset reason: remote connection failure, transport failure reason: delayed connect error: <:NUM:>",
+        "container": [
+            "frontend"
+        ]
+    },
+    "45": {
+        "template": "frontend request error failed to convert currency: rpc error: code = Unavailable desc = upstream connect error or disconnect/reset before headers. reset reason: remote connection failure, transport failure reason: delayed connect error: <:NUM:>",
+        "container": [
+            "frontend"
+        ]
+    },
+    "46": {
+        "template": "frontend request error could not convert currency for product #L9ECAV7KIM: rpc error: code = Unavailable desc = upstream connect error or disconnect/reset before headers. reset reason: remote connection failure, transport failure reason: delayed connect error: <:NUM:>",
+        "container": [
+            "frontend"
+        ]
+    },
+    "47": {
+        "template": "frontend request error failed to do currency conversion for product 2ZYFJ3GM2N: rpc error: code = Unavailable desc = upstream connect error or disconnect/reset before headers. reset reason: remote connection failure, transport failure reason: delayed connect error: <:NUM:>",
+        "container": [
+            "frontend"
+        ]
+    }
+}

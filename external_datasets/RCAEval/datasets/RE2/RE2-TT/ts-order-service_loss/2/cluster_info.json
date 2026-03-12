@@ -1,0 +1,266 @@
+{
+    "1": {
+        "template": "ts-auth-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] auth.service.impl.<:UserToken:>",
+        "container": [
+            "ts-auth-service"
+        ]
+    },
+    "2": {
+        "template": "ts-auth-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] auth.service.impl.TokenServiceImpl : <:USERID:> USER ID",
+        "container": [
+            "ts-auth-service"
+        ]
+    },
+    "3": {
+        "template": "ts-ui-dashboard <:IP:> - - [<:NUM:>/Jan/<:ID:> <:NUM:>] \"POST /api/v1/users/login HTTP/<:NUM:>.<:NUM:>\" <:NUM:> <:NUM:> \"http://<:IP:>:<:NUM:>/client login.html\" \"Mozilla/<:NUM:>.<:NUM:> (Macintosh; Intel Mac OS X <:NUM:> <:NUM:> <:NUM:>) AppleWebKit/<:NUM:>.<:NUM:> (KHTML, like Gecko) Chrome/<:NUM:>.<:NUM:>.<:NUM:>.<:NUM:> Safari/<:NUM:>.<:NUM:>\"",
+        "container": [
+            "ts-ui-dashboard"
+        ]
+    },
+    "4": {
+        "template": "ts-basic-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] f.microservice.service.BasicServiceImpl : [Basic Information Service][Query For Station Id] Station Id: Nan Jing",
+        "container": [
+            "ts-basic-service"
+        ]
+    },
+    "5": {
+        "template": "ts-route-service <:TIMESTAMP:> INFO <:NUM:> --- [o-<:NUM:>-exec-<:NUM:>] route.controller.RouteController : Route id: <:USERID:>",
+        "container": [
+            "ts-route-service"
+        ]
+    },
+    "6": {
+        "template": "ts-ui-dashboard <:IP:> - - [<:NUM:>/Jan/<:ID:> <:NUM:>] \"POST /api/v1/travel2service/trips/left HTTP/<:NUM:>.<:NUM:>\" <:NUM:> <:NUM:> \"-\" \"Mozilla/<:NUM:>.<:NUM:> (Macintosh; Intel Mac OS X <:NUM:> <:NUM:> <:NUM:>) AppleWebKit/<:NUM:>.<:NUM:> (KHTML, like Gecko) Chrome/<:NUM:>.<:NUM:>.<:NUM:>.<:NUM:> Safari/<:NUM:>.<:NUM:>\"",
+        "container": [
+            "ts-ui-dashboard"
+        ]
+    },
+    "7": {
+        "template": "ts-auth-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] auth.service.impl.TokenServiceImpl : LOGIN USER :fdse microservice <:NUM:> null",
+        "container": [
+            "ts-auth-service"
+        ]
+    },
+    "8": {
+        "template": "ts-auth-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] auth.security.UserDetailsServiceImpl : UsernamePasswordAuthenticationToken username :fdse microservice",
+        "container": [
+            "ts-auth-service"
+        ]
+    },
+    "9": {
+        "template": "ts-admin-basic-info-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] a.controller.AdminBasicInfoController : [Admin Basic Info Service][Find All Price by admin",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "10": {
+        "template": "ts-admin-basic-info-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] a.service.AdminBasicInfoServiceImpl : [!!!!GetAllPriceResult]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "11": {
+        "template": "ts-auth-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] auth.service.impl.TokenServiceImpl : LOGIN USER :admin <:NUM:> null",
+        "container": [
+            "ts-auth-service"
+        ]
+    },
+    "12": {
+        "template": "ts-auth-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] auth.security.UserDetailsServiceImpl : UsernamePasswordAuthenticationToken username :admin",
+        "container": [
+            "ts-auth-service"
+        ]
+    },
+    "13": {
+        "template": "ts-admin-travel-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] a.service.AdminTravelServiceImpl : [Admin Travel Service][Get All Travels]",
+        "container": [
+            "ts-admin-travel-service"
+        ]
+    },
+    "14": {
+        "template": "ts-travel-service <:TIMESTAMP:> INFO <:NUM:> --- [o-<:NUM:>-exec-<:NUM:>] travel.service.TravelServiceImpl : [Travel Service][Get Route By Id] Route ID\uff1a<:USERID:>",
+        "container": [
+            "ts-travel-service"
+        ]
+    },
+    "15": {
+        "template": "ts-travel-service <:TIMESTAMP:> INFO <:NUM:> --- [o-<:NUM:>-exec-<:NUM:>] travel.service.TravelServiceImpl : Routes Response is : Response(status=<:NUM:>, msg=Success, data=<:DATA:>",
+        "container": [
+            "ts-travel-service"
+        ]
+    },
+    "16": {
+        "template": "ts-travel-service <:TIMESTAMP:> INFO <:NUM:> --- [o-<:NUM:>-exec-<:NUM:>] travel.service.TravelServiceImpl : Route is: Route{<:Route:>}",
+        "container": [
+            "ts-travel-service"
+        ]
+    },
+    "17": {
+        "template": "ts-admin-travel-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] a.service.AdminTravelServiceImpl : [Admin Travel Service][Get Travel From ts-travel-service successfully!]",
+        "container": [
+            "ts-admin-travel-service"
+        ]
+    },
+    "18": {
+        "template": "ts-food-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] foodsearch.controller.FoodController : [Food Service]Get the Get Food Request!",
+        "container": [
+            "ts-food-service"
+        ]
+    },
+    "19": {
+        "template": "ts-food-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] foodsearch.service.FoodServiceImpl : data=<:DATA:>",
+        "container": [
+            "ts-food-service"
+        ]
+    },
+    "20": {
+        "template": "ts-food-map-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] food.controller.TrainFoodController : [Food Map Service][Get TrainFoods By TripId]",
+        "container": [
+            "ts-food-map-service"
+        ]
+    },
+    "21": {
+        "template": "ts-food-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] foodsearch.service.FoodServiceImpl : [Food Service]Get Train Food List!",
+        "container": [
+            "ts-food-service"
+        ]
+    },
+    "22": {
+        "template": "ts-travel-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] travel.controller.TravelController : [Get Route By Trip ID] TripId: D1345",
+        "container": [
+            "ts-travel-service"
+        ]
+    },
+    "23": {
+        "template": "ts-order-other-service <:TIMESTAMP:> INFO <:NUM:> --- [o-<:NUM:>-exec-<:NUM:>] other.controller.OrderOtherController : [Order Other Service][Query Orders] Query Orders for <:USERID:>",
+        "container": [
+            "ts-order-other-service"
+        ]
+    },
+    "24": {
+        "template": "ts-order-other-service <:TIMESTAMP:> INFO <:NUM:> --- [o-<:NUM:>-exec-<:NUM:>] other.service.OrderOtherServiceImpl : [Order Other Service][Query Order][Step <:NUM:>] Get Orders Number of Account: <:NUM:>",
+        "container": [
+            "ts-order-other-service"
+        ]
+    },
+    "25": {
+        "template": "ts-order-other-service <:TIMESTAMP:> INFO <:NUM:> --- [o-<:NUM:>-exec-<:NUM:>] other.service.OrderOtherServiceImpl : [Order Other Service][Query Order] Get order num: <:NUM:>",
+        "container": [
+            "ts-order-other-service"
+        ]
+    },
+    "26": {
+        "template": "ts-order-other-service <:TIMESTAMP:> INFO <:NUM:> --- [o-<:NUM:>-exec-<:NUM:>] other.service.OrderOtherServiceImpl : Stations name list is : Response(status=<:NUM:>, msg=Success, data=<:DATA:>",
+        "container": [
+            "ts-order-other-service"
+        ]
+    },
+    "27": {
+        "template": "ts-consign-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] consign.service.ConsignServiceImpl : [Consign servie] [ Update consign record]",
+        "container": [
+            "ts-consign-service"
+        ]
+    },
+    "28": {
+        "template": "ts-consign-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] consign.service.ConsignServiceImpl : [Consign servie] [ Insert new consign record] <:USERID:>",
+        "container": [
+            "ts-consign-service"
+        ]
+    },
+    "29": {
+        "template": "ts-consign-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] consign.service.ConsignServiceImpl : Order ID is :<:USERID:>",
+        "container": [
+            "ts-consign-service"
+        ]
+    },
+    "30": {
+        "template": "ts-consign-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] consign.service.ConsignServiceImpl : The handle date is <:HTTP2XX:><:NUM:>-<:NUM:>-<:NUM:>",
+        "container": [
+            "ts-consign-service"
+        ]
+    },
+    "31": {
+        "template": "ts-consign-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] consign.service.ConsignServiceImpl : The target date is <:HTTP2XX:><:NUM:>-<:NUM:>-<:NUM:> <:NUM:>:<:NUM:>:<:NUM:>",
+        "container": [
+            "ts-consign-service"
+        ]
+    },
+    "32": {
+        "template": "ts-consign-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] consign.service.ConsignServiceImpl : <:SAVE info ConsignRecord:>",
+        "container": [
+            "ts-consign-service"
+        ]
+    },
+    "33": {
+        "template": "ts-travel-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] travel.controller.TravelController : [Travel Service] Query TripResponse",
+        "container": [
+            "ts-travel-service"
+        ]
+    },
+    "34": {
+        "template": "ts-travel-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] travel.service.TravelServiceImpl : Query for Station id is: Response(status=<:NUM:>, msg=Success, data=<:DATA:>",
+        "container": [
+            "ts-travel-service"
+        ]
+    },
+    "35": {
+        "template": "ts-assurance-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] a.controller.AssuranceController : [Assurances Service][Get Assurance Type]",
+        "container": [
+            "ts-assurance-service"
+        ]
+    },
+    "36": {
+        "template": "ts-order-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] order.controller.OrderController : [Order Other Service][Query Orders] Query Orders for <:USERID:>",
+        "container": [
+            "ts-order-service"
+        ]
+    },
+    "37": {
+        "template": "ts-order-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] order.service.OrderServiceImpl : [Order Service][Query Order][Step <:NUM:>] Get Orders Number of Account: <:NUM:>",
+        "container": [
+            "ts-order-service"
+        ]
+    },
+    "38": {
+        "template": "ts-order-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] order.service.OrderServiceImpl : [Order Service][Query Order] Get order num: <:NUM:>",
+        "container": [
+            "ts-order-service"
+        ]
+    },
+    "39": {
+        "template": "ts-order-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] order.service.OrderServiceImpl : Name List is: Response(status=<:NUM:>, msg=Success, data=<:DATA:>",
+        "container": [
+            "ts-order-service"
+        ]
+    },
+    "40": {
+        "template": "ts-inside-payment-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] i.controller.InsidePaymentController : [Inside Payment Service][Pay] Pay for: <:USERID:>",
+        "container": [
+            "ts-inside-payment-service"
+        ]
+    },
+    "41": {
+        "template": "ts-order-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] order.controller.OrderController : [Order Other Service][Get Order By Id] Order Id: <:USERID:>",
+        "container": [
+            "ts-order-service"
+        ]
+    },
+    "42": {
+        "template": "ts-inside-payment-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] i.service.InsidePaymentServiceImpl : [Inside Payment Service][Pay] Error. Order status Not allowed to Pay.",
+        "container": [
+            "ts-inside-payment-service"
+        ]
+    },
+    "43": {
+        "template": "ts-ui-dashboard <:IP:> - - [<:NUM:>/Jan/<:ID:> <:NUM:>] \"POST /api/v1/inside pay service/inside payment HTTP/<:NUM:>.<:NUM:>\" <:NUM:> <:NUM:> \"-\" \"Mozilla/<:NUM:>.<:NUM:> (Macintosh; Intel Mac OS X <:NUM:> <:NUM:> <:NUM:>) AppleWebKit/<:NUM:>.<:NUM:> (KHTML, like Gecko) Chrome/<:NUM:>.<:NUM:>.<:NUM:>.<:NUM:> Safari/<:NUM:>.<:NUM:>\"",
+        "container": [
+            "ts-ui-dashboard"
+        ]
+    },
+    "44": {
+        "template": "ts-order-other-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] other.controller.OrderOtherController : [Order Other Service][Get Order By Id] Order Id: <:USERID:>",
+        "container": [
+            "ts-order-other-service"
+        ]
+    }
+}

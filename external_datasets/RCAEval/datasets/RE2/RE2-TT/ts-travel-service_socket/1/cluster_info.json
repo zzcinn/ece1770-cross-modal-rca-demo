@@ -1,0 +1,740 @@
+{
+    "1": {
+        "template": "ts-auth-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] auth.service.impl.<:UserToken:>",
+        "container": [
+            "ts-auth-service"
+        ]
+    },
+    "2": {
+        "template": "ts-auth-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] auth.service.impl.TokenServiceImpl : <:USERID:> USER ID",
+        "container": [
+            "ts-auth-service"
+        ]
+    },
+    "3": {
+        "template": "ts-ui-dashboard <:IP:> - - [<:NUM:>/Jan/<:ID:> <:NUM:>] \"POST /api/v1/users/login HTTP/<:NUM:>.<:NUM:>\" <:NUM:> <:NUM:> \"http://<:IP:>:<:NUM:>/client login.html\" \"Mozilla/<:NUM:>.<:NUM:> (Macintosh; Intel Mac OS X <:NUM:> <:NUM:> <:NUM:>) AppleWebKit/<:NUM:>.<:NUM:> (KHTML, like Gecko) Chrome/<:NUM:>.<:NUM:>.<:NUM:>.<:NUM:> Safari/<:NUM:>.<:NUM:>\"",
+        "container": [
+            "ts-ui-dashboard"
+        ]
+    },
+    "4": {
+        "template": "ts-basic-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] f.microservice.service.BasicServiceImpl : [Basic Information Service][Query For Station Id] Station Id: Nan Jing",
+        "container": [
+            "ts-basic-service"
+        ]
+    },
+    "5": {
+        "template": "ts-route-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] route.controller.RouteController : Route id: <:USERID:>",
+        "container": [
+            "ts-route-service"
+        ]
+    },
+    "6": {
+        "template": "ts-ui-dashboard <:IP:> - - [<:NUM:>/Jan/<:ID:> <:NUM:>] \"POST /api/v1/travel2service/trips/left HTTP/<:NUM:>.<:NUM:>\" <:NUM:> <:NUM:> \"-\" \"Mozilla/<:NUM:>.<:NUM:> (Macintosh; Intel Mac OS X <:NUM:> <:NUM:> <:NUM:>) AppleWebKit/<:NUM:>.<:NUM:> (KHTML, like Gecko) Chrome/<:NUM:>.<:NUM:>.<:NUM:>.<:NUM:> Safari/<:NUM:>.<:NUM:>\"",
+        "container": [
+            "ts-ui-dashboard"
+        ]
+    },
+    "7": {
+        "template": "ts-auth-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] auth.service.impl.TokenServiceImpl : LOGIN USER :fdse microservice <:NUM:> null",
+        "container": [
+            "ts-auth-service"
+        ]
+    },
+    "8": {
+        "template": "ts-auth-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] auth.security.UserDetailsServiceImpl : UsernamePasswordAuthenticationToken username :fdse microservice",
+        "container": [
+            "ts-auth-service"
+        ]
+    },
+    "9": {
+        "template": "ts-food-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] foodsearch.controller.FoodController : [Food Service]Get the Get Food Request!",
+        "container": [
+            "ts-food-service"
+        ]
+    },
+    "10": {
+        "template": "ts-food-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] foodsearch.service.FoodServiceImpl : data=<:DATA:>",
+        "container": [
+            "ts-food-service"
+        ]
+    },
+    "11": {
+        "template": "ts-food-map-service <:TIMESTAMP:> INFO <:NUM:> --- [o-<:NUM:>-exec-<:NUM:>] food.controller.TrainFoodController : [Food Map Service][Get TrainFoods By TripId]",
+        "container": [
+            "ts-food-map-service"
+        ]
+    },
+    "12": {
+        "template": "ts-food-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] foodsearch.service.FoodServiceImpl : [Food Service]Get Train Food List!",
+        "container": [
+            "ts-food-service"
+        ]
+    },
+    "13": {
+        "template": "ts-travel-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] travel.controller.TravelController : [Get Route By Trip ID] TripId: D1345",
+        "container": [
+            "ts-travel-service"
+        ]
+    },
+    "14": {
+        "template": "ts-travel-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] travel.service.TravelServiceImpl : [Travel Service][Get Route By Id] Route ID\uff1a<:USERID:>",
+        "container": [
+            "ts-travel-service"
+        ]
+    },
+    "15": {
+        "template": "ts-travel-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] travel.service.TravelServiceImpl : Routes Response is : Response(status=<:NUM:>, msg=Success, data=<:DATA:>",
+        "container": [
+            "ts-travel-service"
+        ]
+    },
+    "16": {
+        "template": "ts-travel-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] travel.service.TravelServiceImpl : Route is: Route{<:Route:>}",
+        "container": [
+            "ts-travel-service"
+        ]
+    },
+    "17": {
+        "template": "ts-admin-basic-info-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] a.controller.AdminBasicInfoController : [Admin Basic Info Service][Find All Config by admin",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "18": {
+        "template": "ts-order-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] order.controller.OrderController : [Order Other Service][Query Orders] Query Orders for <:USERID:>",
+        "container": [
+            "ts-order-service"
+        ]
+    },
+    "19": {
+        "template": "ts-order-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] order.service.OrderServiceImpl : [Order Service][Query Order][Step <:NUM:>] Get Orders Number of Account: <:NUM:>",
+        "container": [
+            "ts-order-service"
+        ]
+    },
+    "20": {
+        "template": "ts-order-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] order.service.OrderServiceImpl : [Order Service][Query Order] Get order num: <:NUM:>",
+        "container": [
+            "ts-order-service"
+        ]
+    },
+    "21": {
+        "template": "ts-order-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] order.service.OrderServiceImpl : Name List is: Response(status=<:NUM:>, msg=Success, data=<:DATA:>",
+        "container": [
+            "ts-order-service"
+        ]
+    },
+    "22": {
+        "template": "ts-inside-payment-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] i.controller.InsidePaymentController : [Inside Payment Service][Pay] Pay for: <:USERID:>",
+        "container": [
+            "ts-inside-payment-service"
+        ]
+    },
+    "23": {
+        "template": "ts-order-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] order.controller.OrderController : [Order Other Service][Get Order By Id] Order Id: <:USERID:>",
+        "container": [
+            "ts-order-service"
+        ]
+    },
+    "24": {
+        "template": "ts-inside-payment-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] i.service.InsidePaymentServiceImpl : [Inside Payment Service][Pay] Error. Order status Not allowed to Pay.",
+        "container": [
+            "ts-inside-payment-service"
+        ]
+    },
+    "25": {
+        "template": "ts-ui-dashboard <:IP:> - - [<:NUM:>/Jan/<:ID:> <:NUM:>] \"POST /api/v1/inside pay service/inside payment HTTP/<:NUM:>.<:NUM:>\" <:NUM:> <:NUM:> \"-\" \"Mozilla/<:NUM:>.<:NUM:> (Macintosh; Intel Mac OS X <:NUM:> <:NUM:> <:NUM:>) AppleWebKit/<:NUM:>.<:NUM:> (KHTML, like Gecko) Chrome/<:NUM:>.<:NUM:>.<:NUM:>.<:NUM:> Safari/<:NUM:>.<:NUM:>\"",
+        "container": [
+            "ts-ui-dashboard"
+        ]
+    },
+    "26": {
+        "template": "ts-consign-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] consign.service.ConsignServiceImpl : [Consign servie] [ Update consign record]",
+        "container": [
+            "ts-consign-service"
+        ]
+    },
+    "27": {
+        "template": "ts-consign-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] consign.service.ConsignServiceImpl : [Consign servie] [ Insert new consign record] <:USERID:>",
+        "container": [
+            "ts-consign-service"
+        ]
+    },
+    "28": {
+        "template": "ts-consign-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] consign.service.ConsignServiceImpl : Order ID is :<:USERID:>",
+        "container": [
+            "ts-consign-service"
+        ]
+    },
+    "29": {
+        "template": "ts-consign-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] consign.service.ConsignServiceImpl : The handle date is <:HTTP2XX:><:NUM:>-<:NUM:>-<:NUM:>",
+        "container": [
+            "ts-consign-service"
+        ]
+    },
+    "30": {
+        "template": "ts-consign-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] consign.service.ConsignServiceImpl : The target date is <:HTTP2XX:><:NUM:>-<:NUM:>-<:NUM:> <:NUM:>:<:NUM:>:<:NUM:>",
+        "container": [
+            "ts-consign-service"
+        ]
+    },
+    "31": {
+        "template": "ts-consign-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] consign.service.ConsignServiceImpl : <:SAVE info ConsignRecord:>",
+        "container": [
+            "ts-consign-service"
+        ]
+    },
+    "32": {
+        "template": "ts-auth-service <:TIMESTAMP:> INFO <:NUM:> --- [o-<:NUM:>-exec-<:NUM:>] auth.service.impl.TokenServiceImpl : LOGIN USER :admin <:NUM:> null",
+        "container": [
+            "ts-auth-service"
+        ]
+    },
+    "33": {
+        "template": "ts-auth-service <:TIMESTAMP:> INFO <:NUM:> --- [o-<:NUM:>-exec-<:NUM:>] auth.security.UserDetailsServiceImpl : UsernamePasswordAuthenticationToken username :admin",
+        "container": [
+            "ts-auth-service"
+        ]
+    },
+    "34": {
+        "template": "ts-admin-travel-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] a.service.AdminTravelServiceImpl : [Admin Travel Service][Get All Travels]",
+        "container": [
+            "ts-admin-travel-service"
+        ]
+    },
+    "35": {
+        "template": "ts-admin-travel-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] a.service.AdminTravelServiceImpl : [Admin Travel Service][Get Travel From ts-travel-service successfully!]",
+        "container": [
+            "ts-admin-travel-service"
+        ]
+    },
+    "36": {
+        "template": "ts-travel-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] travel.controller.TravelController : [Travel Service] Query TripResponse",
+        "container": [
+            "ts-travel-service"
+        ]
+    },
+    "37": {
+        "template": "ts-travel-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] travel.service.TravelServiceImpl : Query for Station id is: Response(status=<:NUM:>, msg=Success, data=<:DATA:>",
+        "container": [
+            "ts-travel-service"
+        ]
+    },
+    "38": {
+        "template": "ts-admin-basic-info-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] a.service.AdminBasicInfoServiceImpl : [!!!!GetAllPriceResult]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "39": {
+        "template": "ts-order-other-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] other.controller.OrderOtherController : [Order Other Service][Query Orders] Query Orders for <:USERID:>",
+        "container": [
+            "ts-order-other-service"
+        ]
+    },
+    "40": {
+        "template": "ts-order-other-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] other.service.OrderOtherServiceImpl : [Order Other Service][Query Order][Step <:NUM:>] Get Orders Number of Account: <:NUM:>",
+        "container": [
+            "ts-order-other-service"
+        ]
+    },
+    "41": {
+        "template": "ts-order-other-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] other.service.OrderOtherServiceImpl : [Order Other Service][Query Order] Get order num: <:NUM:>",
+        "container": [
+            "ts-order-other-service"
+        ]
+    },
+    "42": {
+        "template": "ts-order-other-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] other.service.OrderOtherServiceImpl : Stations name list is : Response(status=<:NUM:>, msg=Success, data=<:DATA:>",
+        "container": [
+            "ts-order-other-service"
+        ]
+    },
+    "43": {
+        "template": "ts-order-other-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] other.controller.OrderOtherController : [Order Other Service][Get Order By Id] Order Id: <:USERID:>",
+        "container": [
+            "ts-order-other-service"
+        ]
+    },
+    "44": {
+        "template": "ts-assurance-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] a.controller.AssuranceController : [Assurances Service][Get Assurance Type]",
+        "container": [
+            "ts-assurance-service"
+        ]
+    },
+    "45": {
+        "template": "ts-auth-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] org.mongodb.driver.connection : Opened connection [connectionId{localValue:<:NUM:>, serverValue:<:NUM:>}] to ts-auth-mongo:<:NUM:>",
+        "container": [
+            "ts-auth-service"
+        ]
+    },
+    "46": {
+        "template": "ts-config-service <:TIMESTAMP:> WARN <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] org.mongodb.driver.connection : Got socket exception on connection [connectionId{localValue:<:NUM:>, serverValue:<:NUM:>}] to ts-config-mongo:<:NUM:>. All connections to ts-config-mongo:<:NUM:> will be closed.",
+        "container": [
+            "ts-config-service"
+        ]
+    },
+    "47": {
+        "template": "ts-config-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] org.mongodb.driver.connection : Closed connection [connectionId{localValue:<:NUM:>, serverValue:<:NUM:>}] to ts-config-mongo:<:NUM:> because there was a socket exception raised by this connection.",
+        "container": [
+            "ts-config-service"
+        ]
+    },
+    "48": {
+        "template": "ts-config-service <:ERROR-LOG:>",
+        "container": [
+            "ts-config-service"
+        ]
+    },
+    "49": {
+        "template": "ts-config-service com.mongodb.MongoSocketReadException: Prematurely reached end of stream",
+        "container": [
+            "ts-config-service"
+        ]
+    },
+    "50": {
+        "template": "ts-admin-basic-info-service <:TIMESTAMP:> ERROR <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] o.a.c.c.C.[.[.[/].[dispatcherServlet] : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed; nested exception is org.springframework.web.client.HttpServerErrorException: <:NUM:> Internal Server Error] with root cause",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "51": {
+        "template": "ts-admin-basic-info-service org.springframework.web.client.HttpServerErrorException: <:NUM:> Internal Server Error",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "52": {
+        "template": "ts-admin-basic-info-service at org.springframework.web.client.DefaultResponseErrorHandler.handleError(DefaultResponseErrorHandler.java:<:NUM:>) ~[spring-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "53": {
+        "template": "ts-admin-basic-info-service at org.springframework.web.client.RestTemplate.handleResponse(RestTemplate.java:<:NUM:>) ~[spring-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "54": {
+        "template": "ts-admin-basic-info-service at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:<:NUM:>) ~[spring-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "55": {
+        "template": "ts-admin-basic-info-service at org.springframework.web.client.RestTemplate.execute(RestTemplate.java:<:NUM:>) ~[spring-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "56": {
+        "template": "ts-admin-basic-info-service at org.springframework.web.client.RestTemplate.exchange(RestTemplate.java:<:NUM:>) ~[spring-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "57": {
+        "template": "ts-admin-basic-info-service at adminbasic.service.AdminBasicInfoServiceImpl.getAllConfigs(AdminBasicInfoServiceImpl.java:<:NUM:>) ~[classes!/:<:NUM:>.<:NUM:>]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "58": {
+        "template": "ts-admin-basic-info-service at adminbasic.controller.AdminBasicInfoController.getAllConfigs(AdminBasicInfoController.java:<:NUM:>) ~[classes!/:<:NUM:>.<:NUM:>]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "59": {
+        "template": "ts-admin-basic-info-service at sun.reflect.GeneratedMethodAccessor104.invoke(Unknown Source) ~[na:na]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "60": {
+        "template": "ts-admin-basic-info-service at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:<:NUM:>) ~[na:<:NUM:>.<:NUM:>.<:NUM:> <:NUM:>]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "61": {
+        "template": "ts-admin-basic-info-service at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:<:NUM:>) ~[spring-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "62": {
+        "template": "ts-admin-basic-info-service at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:<:NUM:>) ~[spring-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "63": {
+        "template": "ts-admin-basic-info-service at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:<:NUM:>) ~[spring-webmvc-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "64": {
+        "template": "ts-admin-basic-info-service at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:<:NUM:>) ~[spring-webmvc-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "65": {
+        "template": "ts-admin-basic-info-service at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:<:NUM:>) ~[spring-webmvc-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "66": {
+        "template": "ts-admin-basic-info-service at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:<:NUM:>) ~[spring-webmvc-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "67": {
+        "template": "ts-admin-basic-info-service at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:<:NUM:>) ~[spring-webmvc-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "68": {
+        "template": "ts-admin-basic-info-service at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:<:NUM:>) ~[spring-webmvc-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "69": {
+        "template": "ts-admin-basic-info-service at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:<:NUM:>) ~[spring-webmvc-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "70": {
+        "template": "ts-admin-basic-info-service at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:<:NUM:>) ~[spring-webmvc-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "71": {
+        "template": "ts-admin-basic-info-service at javax.servlet.http.HttpServlet.service(HttpServlet.java:<:NUM:>) ~[tomcat-embed-core-<:NUM:>.<:NUM:>.<:NUM:>.jar!/:<:NUM:>.<:NUM:>.<:NUM:>]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "72": {
+        "template": "ts-admin-basic-info-service at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:<:NUM:>) ~[spring-webmvc-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "73": {
+        "template": "ts-admin-basic-info-service at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:<:NUM:>) ~[tomcat-embed-core-<:NUM:>.<:NUM:>.<:NUM:>.jar!/:<:NUM:>.<:NUM:>.<:NUM:>]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "74": {
+        "template": "ts-admin-basic-info-service at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:<:NUM:>) ~[tomcat-embed-core-<:NUM:>.<:NUM:>.<:NUM:>.jar!/:<:NUM:>.<:NUM:>.<:NUM:>]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "75": {
+        "template": "ts-admin-basic-info-service at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:<:NUM:>) ~[tomcat-embed-websocket-<:NUM:>.<:NUM:>.<:NUM:>.jar!/:<:NUM:>.<:NUM:>.<:NUM:>]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "76": {
+        "template": "ts-admin-basic-info-service at org.springframework.boot.web.filter.ApplicationContextHeaderFilter.doFilterInternal(ApplicationContextHeaderFilter.java:<:NUM:>) ~[spring-boot-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "77": {
+        "template": "ts-admin-basic-info-service at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:<:NUM:>) ~[spring-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "78": {
+        "template": "ts-admin-basic-info-service at org.springframework.boot.actuate.trace.WebRequestTraceFilter.doFilterInternal(WebRequestTraceFilter.java:<:NUM:>) ~[spring-boot-actuator-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "79": {
+        "template": "ts-admin-basic-info-service at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:<:NUM:>) ~[spring-security-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "80": {
+        "template": "ts-admin-basic-info-service at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.invoke(FilterSecurityInterceptor.java:<:NUM:>) ~[spring-security-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "81": {
+        "template": "ts-admin-basic-info-service at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.doFilter(FilterSecurityInterceptor.java:<:NUM:>) ~[spring-security-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "82": {
+        "template": "ts-admin-basic-info-service at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:<:NUM:>) ~[spring-security-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "83": {
+        "template": "ts-admin-basic-info-service at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:<:NUM:>) ~[spring-security-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "84": {
+        "template": "ts-admin-basic-info-service at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:<:NUM:>) ~[spring-security-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "85": {
+        "template": "ts-admin-basic-info-service at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:<:NUM:>) ~[spring-security-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "86": {
+        "template": "ts-admin-basic-info-service at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:<:NUM:>) ~[spring-security-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "87": {
+        "template": "ts-admin-basic-info-service at edu.fudan.common.security.jwt.JWTFilter.doFilterInternal(JWTFilter.java:<:NUM:>) ~[ts-common-<:NUM:>.<:NUM:>.<:NUM:>.jar!/:<:NUM:>.<:NUM:>.<:NUM:>]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "88": {
+        "template": "ts-admin-basic-info-service at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:<:NUM:>) ~[spring-security-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "89": {
+        "template": "ts-admin-basic-info-service at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:<:NUM:>) ~[spring-security-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "90": {
+        "template": "ts-admin-basic-info-service at org.springframework.security.web.context.SecurityContextPersistenceFilter.doFilter(SecurityContextPersistenceFilter.java:<:NUM:>) ~[spring-security-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "91": {
+        "template": "ts-admin-basic-info-service at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:<:NUM:>) ~[spring-security-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "92": {
+        "template": "ts-admin-basic-info-service at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:<:NUM:>) ~[spring-security-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "93": {
+        "template": "ts-admin-basic-info-service at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:<:NUM:>) ~[spring-security-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "94": {
+        "template": "ts-admin-basic-info-service at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:<:NUM:>) ~[spring-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "95": {
+        "template": "ts-admin-basic-info-service at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:<:NUM:>) ~[spring-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "96": {
+        "template": "ts-admin-basic-info-service at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:<:NUM:>) ~[spring-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "97": {
+        "template": "ts-admin-basic-info-service at org.springframework.web.filter.HttpPutFormContentFilter.doFilterInternal(HttpPutFormContentFilter.java:<:NUM:>) ~[spring-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "98": {
+        "template": "ts-admin-basic-info-service at org.springframework.web.filter.HiddenHttpMethodFilter.doFilterInternal(HiddenHttpMethodFilter.java:<:NUM:>) ~[spring-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "99": {
+        "template": "ts-admin-basic-info-service at org.springframework.web.servlet.v3 <:NUM:>.OpenTelemetryHandlerMappingFilter.doFilter(OpenTelemetryHandlerMappingFilter.java:<:NUM:>) ~[opentelemetry-javaagent.jar:na]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "100": {
+        "template": "ts-admin-basic-info-service at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:<:NUM:>) ~[spring-web-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "101": {
+        "template": "ts-admin-basic-info-service at org.springframework.boot.actuate.autoconfigure.MetricsFilter.doFilterInternal(MetricsFilter.java:<:NUM:>) ~[spring-boot-actuator-<:NUM:>.<:NUM:>.<:NUM:>.RELEASE.jar!/:<:NUM:>.<:NUM:>.<:NUM:>.RELEASE]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "102": {
+        "template": "ts-admin-basic-info-service at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:<:NUM:>) ~[tomcat-embed-core-<:NUM:>.<:NUM:>.<:NUM:>.jar!/:<:NUM:>.<:NUM:>.<:NUM:>]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "103": {
+        "template": "ts-admin-basic-info-service at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:<:NUM:>) [tomcat-embed-core-<:NUM:>.<:NUM:>.<:NUM:>.jar!/:<:NUM:>.<:NUM:>.<:NUM:>]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "104": {
+        "template": "ts-admin-basic-info-service at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:<:NUM:>) [tomcat-embed-core-<:NUM:>.<:NUM:>.<:NUM:>.jar!/:<:NUM:>.<:NUM:>.<:NUM:>]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "105": {
+        "template": "ts-admin-basic-info-service at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:<:NUM:>) [tomcat-embed-core-<:NUM:>.<:NUM:>.<:NUM:>.jar!/:<:NUM:>.<:NUM:>.<:NUM:>]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "106": {
+        "template": "ts-admin-basic-info-service at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:<:NUM:>) [tomcat-embed-core-<:NUM:>.<:NUM:>.<:NUM:>.jar!/:<:NUM:>.<:NUM:>.<:NUM:>]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "107": {
+        "template": "ts-admin-basic-info-service at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:<:NUM:>) [tomcat-embed-core-<:NUM:>.<:NUM:>.<:NUM:>.jar!/:<:NUM:>.<:NUM:>.<:NUM:>]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "108": {
+        "template": "ts-admin-basic-info-service at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:<:NUM:>) [tomcat-embed-core-<:NUM:>.<:NUM:>.<:NUM:>.jar!/:<:NUM:>.<:NUM:>.<:NUM:>]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "109": {
+        "template": "ts-admin-basic-info-service at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:<:NUM:>) [tomcat-embed-core-<:NUM:>.<:NUM:>.<:NUM:>.jar!/:<:NUM:>.<:NUM:>.<:NUM:>]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "110": {
+        "template": "ts-admin-basic-info-service at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:<:NUM:>) [tomcat-embed-core-<:NUM:>.<:NUM:>.<:NUM:>.jar!/:<:NUM:>.<:NUM:>.<:NUM:>]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "111": {
+        "template": "ts-admin-basic-info-service at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:<:NUM:>) [tomcat-embed-core-<:NUM:>.<:NUM:>.<:NUM:>.jar!/:<:NUM:>.<:NUM:>.<:NUM:>]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "112": {
+        "template": "ts-admin-basic-info-service at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:<:NUM:>) [tomcat-embed-core-<:NUM:>.<:NUM:>.<:NUM:>.jar!/:<:NUM:>.<:NUM:>.<:NUM:>]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "113": {
+        "template": "ts-admin-basic-info-service at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:<:NUM:>) [tomcat-embed-core-<:NUM:>.<:NUM:>.<:NUM:>.jar!/:<:NUM:>.<:NUM:>.<:NUM:>]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "114": {
+        "template": "ts-admin-basic-info-service at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:<:NUM:>) [na:<:NUM:>.<:NUM:>.<:NUM:> <:NUM:>]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "115": {
+        "template": "ts-admin-basic-info-service at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:<:NUM:>) [tomcat-embed-core-<:NUM:>.<:NUM:>.<:NUM:>.jar!/:<:NUM:>.<:NUM:>.<:NUM:>]",
+        "container": [
+            "ts-admin-basic-info-service"
+        ]
+    },
+    "116": {
+        "template": "ts-config-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] org.mongodb.driver.connection : Closed connection [connectionId{localValue:<:NUM:>, serverValue:<:NUM:>}] to ts-config-mongo:<:NUM:> because there was a socket exception raised on another connection from this pool.",
+        "container": [
+            "ts-config-service"
+        ]
+    },
+    "117": {
+        "template": "ts-config-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] org.mongodb.driver.connection : Opened connection [connectionId{localValue:<:NUM:>, serverValue:<:NUM:>}] to ts-config-mongo:<:NUM:>",
+        "container": [
+            "ts-config-service"
+        ]
+    },
+    "118": {
+        "template": "ts-route-service <:TIMESTAMP:> WARN <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] org.mongodb.driver.connection : Got socket exception on connection [connectionId{localValue:<:NUM:>, serverValue:<:NUM:>}] to ts-route-mongo:<:NUM:>. All connections to ts-route-mongo:<:NUM:> will be closed.",
+        "container": [
+            "ts-route-service"
+        ]
+    },
+    "119": {
+        "template": "ts-route-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] org.mongodb.driver.connection : Closed connection [connectionId{localValue:<:NUM:>, serverValue:<:NUM:>}] to ts-route-mongo:<:NUM:> because there was a socket exception raised by this connection.",
+        "container": [
+            "ts-route-service"
+        ]
+    },
+    "120": {
+        "template": "ts-route-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] org.mongodb.driver.connection : Closed connection [connectionId{localValue:<:NUM:>, serverValue:<:NUM:>}] to ts-route-mongo:<:NUM:> because there was a socket exception raised on another connection from this pool.",
+        "container": [
+            "ts-route-service"
+        ]
+    },
+    "121": {
+        "template": "ts-route-service <:ERROR-LOG:>",
+        "container": [
+            "ts-route-service"
+        ]
+    },
+    "122": {
+        "template": "ts-route-service com.mongodb.MongoSocketReadException: Prematurely reached end of stream",
+        "container": [
+            "ts-route-service"
+        ]
+    },
+    "123": {
+        "template": "ts-route-service <:TIMESTAMP:> INFO <:NUM:> --- [io-<:NUM:>-exec-<:NUM:>] org.mongodb.driver.connection : Opened connection [connectionId{localValue:<:NUM:>, serverValue:<:NUM:>}] to ts-route-mongo:<:NUM:>",
+        "container": [
+            "ts-route-service"
+        ]
+    }
+}

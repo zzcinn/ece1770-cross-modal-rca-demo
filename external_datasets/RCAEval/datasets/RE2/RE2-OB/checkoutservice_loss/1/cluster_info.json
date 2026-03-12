@@ -1,0 +1,236 @@
+{
+    "1": {
+        "template": "frontend request started",
+        "container": [
+            "frontend"
+        ]
+    },
+    "2": {
+        "template": "frontend serving product page",
+        "container": [
+            "frontend"
+        ]
+    },
+    "3": {
+        "template": "currencyservice conversion request successful",
+        "container": [
+            "currencyservice"
+        ]
+    },
+    "4": {
+        "template": "currencyservice Getting supported currencies...",
+        "container": [
+            "currencyservice"
+        ]
+    },
+    "5": {
+        "template": "paymentservice PaymentService#Charge invoked with request<:ITEM:>",
+        "container": [
+            "paymentservice"
+        ]
+    },
+    "6": {
+        "template": "paymentservice Transaction processed: visa ending <:NUM:> Amount:<:MONEY:>",
+        "container": [
+            "paymentservice"
+        ]
+    },
+    "7": {
+        "template": "cartservice GetCartAsync called with userId=<:USERID:>",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "8": {
+        "template": "checkoutservice payment went through (transaction id<:TRANSACTION ID:>",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "9": {
+        "template": "shippingservice [ShipOrder] received request",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "10": {
+        "template": "shippingservice [ShipOrder] completed request",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "11": {
+        "template": "cartservice EmptyCartAsync called with userId=<:USERID:>",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "12": {
+        "template": "recommendationservice [Recv ListRecommendations] product ids=<:[PRODUCT IDS]:>",
+        "container": [
+            "recommendationservice"
+        ]
+    },
+    "13": {
+        "template": "emailservice A request to send order confirmation email to someone@example.com has been received.",
+        "container": [
+            "emailservice"
+        ]
+    },
+    "14": {
+        "template": "checkoutservice order confirmation email sent to \"someone@example.com\"",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "15": {
+        "template": "frontend order placed",
+        "container": [
+            "frontend"
+        ]
+    },
+    "16": {
+        "template": "adservice received ad request (context words=<:CONTEXT:>)",
+        "container": [
+            "adservice"
+        ]
+    },
+    "17": {
+        "template": "frontend request complete",
+        "container": [
+            "frontend"
+        ]
+    },
+    "18": {
+        "template": "frontend setting currency",
+        "container": [
+            "frontend"
+        ]
+    },
+    "19": {
+        "template": "frontend home",
+        "container": [
+            "frontend"
+        ]
+    },
+    "20": {
+        "template": "frontend env platform is either empty or invalid",
+        "container": [
+            "frontend"
+        ]
+    },
+    "21": {
+        "template": "frontend Detected Google metadata server: [<:IP:>], setting ENV PLATFORM to GCP.",
+        "container": [
+            "frontend"
+        ]
+    },
+    "22": {
+        "template": "frontend ENV PLATFORM is: gcp",
+        "container": [
+            "frontend"
+        ]
+    },
+    "23": {
+        "template": "frontend adding to cart",
+        "container": [
+            "frontend"
+        ]
+    },
+    "24": {
+        "template": "cartservice AddItemAsync called with userId=<:USERID:>, productId=<:PRODUCT ID:>, quantity=<:QUANTITY:>",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "25": {
+        "template": "frontend view user cart",
+        "container": [
+            "frontend"
+        ]
+    },
+    "26": {
+        "template": "shippingservice [GetQuote] received request",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "27": {
+        "template": "shippingservice [GetQuote] completed request",
+        "container": [
+            "shippingservice"
+        ]
+    },
+    "28": {
+        "template": "cartservice Checking CartService Health",
+        "container": [
+            "cartservice"
+        ]
+    },
+    "29": {
+        "template": "frontend placing order",
+        "container": [
+            "frontend"
+        ]
+    },
+    "30": {
+        "template": "checkoutservice [PlaceOrder] user id=\"<:USERID:>\" user currency=<:CUR:>",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "31": {
+        "template": "frontend request error failed to complete the order: rpc error: code = Unavailable desc = no healthy upstream",
+        "container": [
+            "frontend"
+        ]
+    },
+    "32": {
+        "template": "checkoutservice <:NUM:>/<:NUM:>/<:NUM:> <:NUM:>:<:NUM:>:<:NUM:> traces export: context deadline exceeded: rpc error: code = Unavailable desc = upstream request timeout",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "33": {
+        "template": "checkoutservice <:NUM:>/<:NUM:>/<:NUM:> <:NUM:>:<:NUM:>:<:NUM:> traces export: context deadline exceeded: rpc error: code = DeadlineExceeded desc = context deadline exceeded",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "34": {
+        "template": "checkoutservice Tracing enabled.",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "35": {
+        "template": "checkoutservice Profiling disabled.",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "36": {
+        "template": "checkoutservice service config: &{productCatalogSvcAddr:productcatalogservice:<:NUM:> productCatalogSvcConn:<:HEX:> cartSvcAddr:cartservice:<:NUM:> cartSvcConn:<:HEX:> currencySvcAddr:currencyservice:<:NUM:> currencySvcConn:<:HEX:> shippingSvcAddr:shippingservice:<:NUM:> shippingSvcConn:<:HEX:> emailSvcAddr:emailservice:<:NUM:> emailSvcConn:<:HEX:> paymentSvcAddr:paymentservice:<:NUM:> paymentSvcConn:<:HEX:>}",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "37": {
+        "template": "checkoutservice starting to listen on tcp: \"[::]:<:NUM:>\"",
+        "container": [
+            "checkoutservice"
+        ]
+    },
+    "38": {
+        "template": "frontend request error failed to complete the order: rpc error: code = Unavailable desc = upstream connect error or disconnect/reset before headers. reset reason: remote connection failure, transport failure reason: delayed connect error: <:NUM:>",
+        "container": [
+            "frontend"
+        ]
+    },
+    "39": {
+        "template": "checkoutservice <:NUM:>/<:NUM:>/<:NUM:> <:NUM:>:<:NUM:>:<:NUM:> traces export: context deadline exceeded: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp: lookup jaeger-collector.telemetry: i/o timeout\"",
+        "container": [
+            "checkoutservice"
+        ]
+    }
+}
