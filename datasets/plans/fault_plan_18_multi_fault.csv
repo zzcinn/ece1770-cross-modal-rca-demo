@@ -1,0 +1,19 @@
+incident_id,root_service,fault_type,duration_seconds,notes
+mf001,checkout,service_down,60,R1 checkout down 60s
+mf002,payment,service_down,60,R1 payment down 60s
+mf003,product-catalog,service_down,60,R1 product-catalog down 60s
+mf004,checkout,service_pause,45,R1 checkout pause 45s
+mf005,payment,service_pause,45,R1 payment pause 45s
+mf006,product-catalog,service_pause,45,R1 product-catalog pause 45s
+mf007,checkout,service_restart,30,R1 checkout restart + observe 30s
+mf008,payment,service_restart,30,R1 payment restart + observe 30s
+mf009,product-catalog,service_restart,30,R1 product-catalog restart + observe 30s
+mf010,checkout,service_down,60,R2 checkout down 60s
+mf011,payment,service_down,60,R2 payment down 60s
+mf012,product-catalog,service_down,60,R2 product-catalog down 60s
+mf013,checkout,service_pause,45,R2 checkout pause 45s
+mf014,payment,service_pause,45,R2 payment pause 45s
+mf015,product-catalog,service_pause,45,R2 product-catalog pause 45s
+mf016,checkout,service_restart,30,R2 checkout restart + observe 30s
+mf017,payment,service_restart,30,R2 payment restart + observe 30s
+mf018,product-catalog,service_restart,30,R2 product-catalog restart + observe 30s

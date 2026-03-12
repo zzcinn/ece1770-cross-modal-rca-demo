@@ -13,3 +13,23 @@ datasets/exports/**
 # Optional: local OS noise
 .DS_Store
 Thumbs.db
+# generated outputs
+datasets/results/
+datasets/visualizations/
+datasets/exports/
+datasets/rcaeval_features_enhanced.csv
+datasets/signoz_features_enhanced.csv
+datasets/signoz_predictions_enhanced.csv
+datasets/signoz_eval_summary.csv
+datasets/signoz_feature_importance.csv
+datasets/incidents/incidents.csv
+datasets/service_features_v2.csv
+datasets/baseline_12_service_down/
+external_datasets/
+models/
+rcaeval_table.txt
+signoz_table.txt
+src/load-generator/*.bak
+scripts/signoz.env
+src/load-generator/locustfile_checkout_only.py
+scripts/RCAEval/visualize_results.py

@@ -1,0 +1,13 @@
+incident_id,root_service,fault_type,duration_seconds,notes
+inc001,checkout,service_down,60,Round1 stop checkout for 60s
+inc002,payment,service_down,60,Round1 stop payment for 60s
+inc003,product-catalog,service_down,60,Round1 stop product-catalog for 60s
+inc004,checkout,service_down,60,Round2 stop checkout for 60s
+inc005,payment,service_down,60,Round2 stop payment for 60s
+inc006,product-catalog,service_down,60,Round2 stop product-catalog for 60s
+inc007,checkout,service_down,60,Round3 stop checkout for 60s
+inc008,payment,service_down,60,Round3 stop payment for 60s
+inc009,product-catalog,service_down,60,Round3 stop product-catalog for 60s
+inc010,checkout,service_down,60,Round4 stop checkout for 60s
+inc011,payment,service_down,60,Round4 stop payment for 60s
+inc012,product-catalog,service_down,60,Round4 stop product-catalog for 60s

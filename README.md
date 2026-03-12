@@ -1,10 +1,11 @@
 # ECE1770 Cross-Modal RCA Demo (Logs + Traces) — SigNoz + OTel Demo
 
 This repository is for the UofT ECE1770 course project: **Cross-Modal Root Cause Analysis (RCA) for Microservices**.  
-Goal: in a controllable microservice testbed, we create **labeled incidents (ground truth)** via **fault injection**, export **logs/traces** from SigNoz, perform a minimal **trace-log alignment** using a `(trace_id, span_id)` join, and generate **service-level feature tables** (label column is `v`) as preparation for learning log/trace fusion weights with a lightweight model (e.g., logistic regression).
+
 
 > Observability platform: **SigNoz**  
-> Testbed: **OpenTelemetry Demo** (docker compose)  
+> Testbed: **OpenTelemetry Demo** (docker compose)
+> Open-source data: **RCAEval**  
 
 ---
 
@@ -47,85 +48,245 @@ Goal: in a controllable microservice testbed, we create **labeled incidents (gro
 - Label column: **`v`** (`v=1` for the ground-truth root service, `v=0` otherwise)
 - Outputs: `datasets/service_features_v1.csv`, `datasets/service_features_v2.csv` 
 
+### Week 4: Enhanced Feature Fusion and Ranking (Done)
+ - Fusion: feature-level fusion of logs + traces + alignment
+
+ - Key features:  
+     - log_error_ratio
+     - trace_error_ratio
+     - aligned_ratio
+     - trace_latency_p95/p99
+     - callee_error_ratio
+     - callee_slow_ratio
+
+ - Models: RandomForest & GradientBoosting
+
+ - Evaluation: case-level Top-1 / Top-3 / Top-5 / MRR
+
+ - Outputs:
+
+   - datasets/rcaeval_features_enhanced.csv
+   - datasets/signoz_features_enhanced.csv
+   - datasets/signoz_eval_summary.csv
+
+ - Current SigNoz observation:
+   - The 12-case service_down setting provides a cleaner transfer baseline
+   - The 18-case multi-fault setting is harder but more useful for testing generalization
 ---
 
-## Prerequisite Setup (How to do the 3 required steps)
+## We support two experiment tracks:
 
-Before running the export + feature pipeline, you must:
-1) start **SigNoz** and **OpenTelemetry Demo**,
-2) set `SIGNOZ_URL` and `SIGNOZ_API_KEY`,
-3) prepare `datasets/incidents/incidents.csv`.
+- **Track A: SigNoz + OpenTelemetry Demo**
+  - Automated fault injection
+  - Incident table generation
+  - SigNoz trace/log export
+  - Enhanced service-level features
+  - Top-k root-cause ranking
+
+- **Track B: RCAEval benchmark**
+  - Enhanced feature extraction
+  - Model training/evaluation
+  - Comparison with literature baselines
 
 ---
 
-### Start SigNoz + OpenTelemetry Demo, and Perpare Data
+## 1. Assumptions
 
-> Run these commands from the repo root.
-
+Assume the repo is cloned to **D drive**:
 ```powershell
-cd signoz\deploy\docker
+D:
+cd "D:\ece1770-cross-modal-rca-demo"
+```
+
+## 2. Required Software
+-**Docker Desktop**  
+-**Python 3.x**  
+-**Powershell**
+
+Install Python dependency:
+```powershell
+python -m pip install requests
+```
+## 3. Ports
+-**OpenTelemetry Demo UI: http://localhost:8080**   
+-**Load generator: http://localhost:8080/loadgen**  
+-**SigNoz UI: http://localhost:3302**
+
+## 4. Start services
+### 4.1 Start Signoz
+```powershell
+D:
+cd "D:\ece1770-cross-modal-rca-demo\signoz\deploy\docker"
 docker compose up -d
 docker compose ps
+```
+Open in browser: http://localhost:3302
 
-#Go back to the repo root
-
+### 4.2 Start OpenTelemetry Demo
+```powershell
+D:
+cd "D:\ece1770-cross-modal-rca-demo"
 docker compose up -d
 docker compose ps
+```
+Open in browser: http://localhost:8080 & http://localhost:8080/loadgen  
+Keep loadgen running during fault injection.
 
-#Create API key in Signoz
-$env:SIGNOZ_URL="http://localhost:3302"
-$env:SIGNOZ_API_KEY="<PASTE_YOUR_SIGNOZ_API_KEY_HERE>"
-
-echo $env:SIGNOZ_URL
-echo $env:SIGNOZ_API_KEY
-
-#cd to the repo root
-mkdir datasets\incidents -Force
-notepad datasets\incidents\incidents.csv
-#Manmually input information, here is a template(edut times to match your run)
-#incident_id,start_utc,end_utc,root_service,fault_type,notes,example_trace_id,example_span_id,log_keywords
-#inc001,2026-03-03 21:38:00,2026-03-03 21:42:00,checkout,service_down,Stop checkout for 60s,,,POST /api/checkout 500 via_upstream
-#inc002,2026-03-03 21:51:00,2026-03-03 21:52:00,payment,service_down,Stop payment for 60s,,,POST /api/checkout 500 via_upstream
-#inc003,2026-03-03 22:01:00,2026-03-03 22:02:00,product-catalog,service_down,Stop product-catalog for 60s,,,GET /api/products/* 500 via_upstream
-
-# record start time in UTC
-Get-Date -AsUTC -Format "yyyy-MM-dd HH:mm:ss"
-
-docker compose stop checkout
-Start-Sleep -Seconds 60
-docker compose start checkout
-
-# record end time in UTC
-Get-Date -AsUTC -Format "yyyy-MM-dd HH:mm:ss"
-
-#Then we can do the same to other services to create more service errors
-
----
-
-## One-shot Run (Export + v2 Features)
-
-After you have:
-- started SigNoz + OTel Demo,
-- set `SIGNOZ_URL` and `SIGNOZ_API_KEY`,
-- and prepared `datasets/incidents/incidents.csv`,
-
-you can run the whole pipeline (Week2 + Week3) with one copy-paste block:
-
+## 5. Signoz API key
+Create a Signoz API key in the UI, then create:
 ```powershell
-cd root file location
+notepad scripts\signoz.env
+```
+Then paste: 
+```Plaintext 
+SIGNOZ_URL=http://localhost:3302
+SIGNOZ_API_KEY=PASTE_YOUR_SIGNOZ_API_KEY_HERE
+```
 
-# Week 2: export traces/logs
-python scripts\export_signoz.py
+## 6. Two experiment plans
+We keep two fault plans:  
+-datasets\plans\fault_plan_12_service_down.csv  
+-datasets\plans\fault_plan_18_multi_fault.csv   
 
-# Week 3: build features (v1 + v2)
-python scripts\build_features_v2.py
+To use one plan, copy it into:
+```Plaintext 
+datasets\incidents\fault_plan.csv
+```
+### 12-case baseline
+```powershell
+Copy-Item datasets\plans\fault_plan_12_service_down.csv datasets\incidents\fault_plan.csv -Force
+type datasets\incidents\fault_plan.csv
+```  
+### 18-case multi-fault
+```powershell
+Copy-Item datasets\plans\fault_plan_18_multi_fault.csv datasets\incidents\fault_plan.csv -Force
+type datasets\incidents\fault_plan.csv
+```
 
-# Quick checks
+## 7. TrackA - Sginoz production-like validation
+### Run the full pipeline in this order:
+
+#### StepA1: Automated fault injection
+```powershell
+python scripts\Signoz\run_fault_injection.py
+```
+This generates:
+```Plaintext 
+datasets\incidents\incidents.csv
+```
+Check:
+```powershell
+(Get-Content datasets\incidents\incidents.csv).Count
+type datasets\incidents\incidents.csv
+```
+
+#### StepA2: Export traces/logs from SigNoz
+```powershell
+python scripts\Signoz\export_signoz.py
+```
+Check:
+```powershell
 dir datasets\exports\traces
 dir datasets\exports\logs
-dir datasets\service_features_v2.csv
+```
+This export still follows the original Week2 design: traces = error spans, logs = alignable logs with trace_id and span_id.
 
-# Show aligned rows (should not be empty if alignment works)
-Import-Csv datasets\service_features_v2.csv |
-  Where-Object { [int]$_.aligned_trace_span_count -gt 0 } |
-  Select-Object -First 20
+#### StepA3: Extract enhanced features
+```powershell
+python scripts\Signoz\extract_features_signoz_enhanced.py
+```
+This generates:
+```Plaintext 
+datasets\signoz_features_enhanced.csv
+```
+Check:
+```powershell
+type datasets\signoz_features_enhanced.csv | Select-Object -First 10
+```
+#### StepA4: Train and evaluate
+```powershell
+python scripts\Signoz\train_signoz_enhanced.py
+type datasets\signoz_eval_summary.csv
+```
+This generates:
+```Plaintext 
+datasets\signoz_predictions_enhanced.csv
+
+datasets\signoz_eval_summary.csv
+
+datasets\signoz_feature_importance.csv
+```
+
+## 8. TrackB - RCAEval benchamark validation
+#### StepB1: Extract enhanced features
+```powershell
+python scripts\RCAEval\extract_features_enhanced.py
+```
+#### StepB2: Train/evaluate
+```powershell
+python scripts\RCAEval\train_enhanced_fixed.py
+```
+#### StepB3: Show tables
+```powershell
+python scripts\RCAEval\show_tables.py
+```
+
+This track compares out method against literature baselines such as BARO/RCD/CIRCA using reported benchmark numbers, rather than re-implmenting them from scratch.
+
+## 9. Archive results
+### To avoid overwriting experiments:
+```powershell
+mkdir datasets\results_archive -Force
+mkdir datasets\results_archive\12_service_down -Force
+mkdir datasets\results_archive\18_multi_fault -Force
+```
+### Archive 12-case results
+```powershell
+Copy-Item datasets\incidents\incidents.csv datasets\results_archive\12_service_down\incidents.csv -Force
+Copy-Item datasets\signoz_features_enhanced.csv datasets\results_archive\12_service_down\signoz_features_enhanced.csv -Force
+Copy-Item datasets\signoz_eval_summary.csv datasets\results_archive\12_service_down\signoz_eval_summary.csv -Force
+Copy-Item datasets\signoz_predictions_enhanced.csv datasets\results_archive\12_service_down\signoz_predictions_enhanced.csv -Force
+Copy-Item datasets\signoz_feature_importance.csv datasets\results_archive\12_service_down\signoz_feature_importance.csv -Force
+```
+### Archive 18-case results
+```powershell
+Copy-Item datasets\incidents\incidents.csv datasets\results_archive\18_multi_fault\incidents.csv -Force
+Copy-Item datasets\signoz_features_enhanced.csv datasets\results_archive\18_multi_fault\signoz_features_enhanced.csv -Force
+Copy-Item datasets\signoz_eval_summary.csv datasets\results_archive\18_multi_fault\signoz_eval_summary.csv -Force
+Copy-Item datasets\signoz_predictions_enhanced.csv datasets\results_archive\18_multi_fault\signoz_predictions_enhanced.csv -Force
+Copy-Item datasets\signoz_feature_importance.csv datasets\results_archive\18_multi_fault\signoz_feature_importance.csv -Force
+```
+
+## 10. Recommended main run order(One-shot)
+### SigNoz
+```powershell
+D:
+cd "D:\ece1770-cross-modal-rca-demo"
+
+# choose one plan
+Copy-Item datasets\plans\fault_plan_12_service_down.csv datasets\incidents\fault_plan.csv -Force
+# or:
+# Copy-Item datasets\plans\fault_plan_18_multi_fault.csv datasets\incidents\fault_plan.csv -Force
+
+python scripts\run_fault_injection.py
+python scripts\export_signoz.py
+python scripts\extract_features_signoz_enhanced.py
+python scripts\train_signoz_enhanced.py
+```
+
+### RCAEval benchmark
+```powershell
+python scripts\RCAEval\extract_features_enhanced.py
+python scripts\RCAEval\train_enhanced_fixed.py
+python scripts\RCAEval\show_tables.py
+```
+
+## 11. Notes
+-**Track A (SigNoz) is used for production-like validation**  
+-**Track B (RCAEval) is used for benchmark/methodology validation**  
+
+### Current latest project direction is:
+1. no embedding required for reproduction
+2. focus on logs + traces + alignment + enhanced feature fusion
+3. compare with literature baselines on RCAEval
+4. compare baseline vs harder setting on SigNoz
