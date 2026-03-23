@@ -8,7 +8,7 @@ from pathlib import Path
 DEFAULT_GAP_SECONDS = 20
 SUPPORTED_FAULTS = {"service_down", "service_pause", "service_restart"}
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 INC_DIR = REPO_ROOT / "datasets" / "incidents"
 PLAN_PATH = INC_DIR / "fault_plan.csv"
 OUT_PATH = INC_DIR / "incidents.csv"
