@@ -3,12 +3,13 @@ import csv
 import json
 from datetime import datetime, timezone
 import requests
-#Gap
+
 BUFFER_SECONDS = 120
 
 def load_env_file(path):
     if not os.path.exists(path):
         return
+
     with open(path, encoding="utf-8") as f:
         for line in f:
             line = line.strip()
@@ -26,6 +27,14 @@ def post_query(url, headers, payload):
     r.raise_for_status()
     return r.json()
 
+def save_json(path, data):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+def load_incidents(inc_path):
+    with open(inc_path, newline="", encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
+
 def build_trace_payload(start_ms, end_ms):
     return {
         "start": start_ms,
@@ -33,8 +42,7 @@ def build_trace_payload(start_ms, end_ms):
         "requestType": "raw",
         "variables": {},
         "compositeQuery": {
-            "queries": [
-                {
+            "queries": [{
                     "type": "builder_query",
                     "spec": {
                         "name": "A",
@@ -43,13 +51,10 @@ def build_trace_payload(start_ms, end_ms):
                         "limit": 5000,
                         "offset": 0,
                         "order": [
-                            {"key": {"name": "timestamp"},"direction": "desc"}
-                        ]
-                    }
-                }
-            ]
-        }
+                            {"key": {"name": "timestamp"}, "direction": "desc"}],},}]
+        },
     }
+
 
 def build_log_payload(start_ms, end_ms):
     return {
@@ -58,8 +63,7 @@ def build_log_payload(start_ms, end_ms):
         "requestType": "raw",
         "variables": {},
         "compositeQuery": {
-            "queries": [
-                {
+            "queries": [{
                     "type": "builder_query",
                     "spec": {
                         "name": "A",
@@ -69,11 +73,8 @@ def build_log_payload(start_ms, end_ms):
                         "offset": 0,
                         "order": [
                             {"key": {"name": "timestamp"}, "direction": "desc"},
-                            {"key": {"name": "id"}, "direction": "desc"}]
-                    }
-                }
-            ]
-        }
+                            {"key": {"name": "id"}, "direction": "desc"},],},}]
+        },
     }
 
 def main():
@@ -87,8 +88,7 @@ def main():
     endpoint = f"{signoz_url}/api/v5/query_range"
     headers = {
         "Content-Type": "application/json",
-        "SIGNOZ-API-KEY": api_key,
-    }
+        "SIGNOZ-API-KEY": api_key,}
 
     inc_path = os.path.join(root, "datasets", "incidents", "incidents.csv")
     trace_dir = os.path.join(root, "datasets", "exports", "traces")
@@ -97,8 +97,7 @@ def main():
     os.makedirs(trace_dir, exist_ok=True)
     os.makedirs(log_dir, exist_ok=True)
 
-    with open(inc_path, newline="", encoding="utf-8-sig") as f:
-        rows = list(csv.DictReader(f))
+    rows = load_incidents(inc_path)
 
     if not rows:
         print("incidents.csv is empty")
@@ -120,11 +119,8 @@ def main():
         trace_data = post_query(endpoint, headers, build_trace_payload(start_ms, end_ms))
         log_data = post_query(endpoint, headers, build_log_payload(start_ms, end_ms))
 
-        with open(os.path.join(trace_dir, f"{incident_id}.json"), "w", encoding="utf-8") as f:
-            json.dump(trace_data, f, ensure_ascii=False, indent=2)
-
-        with open(os.path.join(log_dir, f"{incident_id}.json"), "w", encoding="utf-8") as f:
-            json.dump(log_data, f, ensure_ascii=False, indent=2)
+        save_json(os.path.join(trace_dir, f"{incident_id}.json"), trace_data)
+        save_json(os.path.join(log_dir, f"{incident_id}.json"), log_data)
 
 if __name__ == "__main__":
     main()

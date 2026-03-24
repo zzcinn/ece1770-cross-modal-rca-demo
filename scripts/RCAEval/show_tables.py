@@ -14,8 +14,7 @@ for name, df in [('Random Forest', rf), ('Gradient Boosting', gb)]:
         'Top-1': f"{df['top1'].mean():.1%}",
         'Top-3': f"{df['top3'].mean():.1%}",
         'Top-5': f"{df['top5'].mean():.1%}",
-        'Cases': len(df)
-    })
+        'Cases': len(df)})
 print(pd.DataFrame(overall).to_string(index=False))
 
 best_model = gb if gb['top5'].mean() > rf['top5'].mean() else rf
@@ -29,8 +28,7 @@ for ft in sorted(best_model['fault_type'].unique()):
         'Cases': len(ft_data),
         'Top-1': f"{ft_data['top1'].mean():.1%}",
         'Top-3': f"{ft_data['top3'].mean():.1%}",
-        'Top-5': f"{ft_data['top5'].mean():.1%}",
-    })
+        'Top-5': f"{ft_data['top5'].mean():.1%}",})
 print(pd.DataFrame(fault).to_string(index=False))
 
 print("\n\nTable 3: By System\n")
@@ -42,8 +40,7 @@ for sys in sorted(best_model['system'].unique()):
         'Cases': len(sys_data),
         'Top-1': f"{sys_data['top1'].mean():.1%}",
         'Top-3': f"{sys_data['top3'].mean():.1%}",
-        'Top-5': f"{sys_data['top5'].mean():.1%}",
-    })
+        'Top-5': f"{sys_data['top5'].mean():.1%}",})
 print(pd.DataFrame(systems).to_string(index=False))
 
 print(f"\n✓ Saved to {results_dir}/")
