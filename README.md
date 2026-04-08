@@ -4,7 +4,7 @@ This repository is for the UofT ECE1770 course project: **Cross-Modal Root Cause
 
 
 > Observability platform: **SigNoz**  
-> Testbed: **OpenTelemetry Demo** (docker compose)
+> Testbed: **OpenTelemetry Demo** (docker compose)  
 > Open-source data: **RCAEval**  
 
 ---
@@ -19,59 +19,6 @@ This repository is for the UofT ECE1770 course project: **Cross-Modal Root Cause
   `http://localhost:3302`  
   (3302 is mapped to SigNoz internal 8080)
 
----
-
-## What Completed So Far
-
-### Phase / Week 1: Trace-Log Correlation (Done)
-- We implemented trace-log correlation on selected paths (e.g., `frontend` `/api/checkout`):
-  a lightweight logger injects `trace_id` / `span_id` into log attributes within the active span context.
-- In SigNoz:
-  - In the Trace view, selecting a span can show related Logs under **Related Signals** (for some spans)
-  - In Logs Explorer, you can precisely query logs by `trace_id` / `span_id`
-
-> Note: not every span will automatically have logs. Only spans where the code path actually emits OTel logs and includes `span_id` will show logs under Related Signals.
-
-### Week 2: Export Logs/Traces via SigNoz API (Done)
-- SigNoz API used: `POST /api/v5/query_range`
-- Authentication header: `SIGNOZ-API-KEY`
-- Exported per incident window:
-  - Traces: error spans (`hasError = true`)
-  - Logs: alignable logs only (`trace_id != '' AND span_id != ''`)
-
-### Week 3: Minimal Alignment + Service-Level Feature Tables (Done)
-- Join key: `(trace_id, span_id)`
-- Output features:
-  - `trace_error_span_count`
-  - `log_count`
-  - `aligned_trace_span_count`
-- Label column: **`v`** (`v=1` for the ground-truth root service, `v=0` otherwise)
-- Outputs: `datasets/service_features_v1.csv`, `datasets/service_features_v2.csv` 
-
-### Week 4: Enhanced Feature Fusion and Ranking (Done)
- - Fusion: feature-level fusion of logs + traces + alignment
-
- - Key features:  
-     - log_error_ratio
-     - trace_error_ratio
-     - aligned_ratio
-     - trace_latency_p95/p99
-     - callee_error_ratio
-     - callee_slow_ratio
-
- - Models: RandomForest & GradientBoosting
-
- - Evaluation: case-level Top-1 / Top-3 / Top-5 / MRR
-
- - Outputs:
-
-   - datasets/rcaeval_features_enhanced.csv
-   - datasets/signoz_features_enhanced.csv
-   - datasets/signoz_eval_summary.csv
-
- - Current SigNoz observation:
-   - The 12-case service_down setting provides a cleaner transfer baseline
-   - The 18-case multi-fault setting is harder but more useful for testing generalization
 ---
 
 ## We support two experiment tracks:
@@ -218,8 +165,9 @@ datasets\signoz_feature_importance.csv
 ```
 
 ## 8. TrackB - RCAEval benchamark validation
-#### StepB1: Extract enhanced features
+#### StepB1: Load data and Extract enhanced features
 ```powershell
+python scripts\RCAEval\load_rcaeval.py  
 python scripts\RCAEval\extract_features_enhanced.py
 ```
 #### StepB2: Train/evaluate
@@ -268,25 +216,19 @@ Copy-Item datasets\plans\fault_plan_12_service_down.csv datasets\incidents\fault
 # or:
 # Copy-Item datasets\plans\fault_plan_18_multi_fault.csv datasets\incidents\fault_plan.csv -Force
 
-python scripts\run_fault_injection.py
-python scripts\export_signoz.py
-python scripts\extract_features_signoz_enhanced.py
-python scripts\train_signoz_enhanced.py
+python scripts\Signoz\run_fault_injection.py
+python scripts\Signoz\export_signoz.py
+python scripts\Signoz\extract_features_signoz_enhanced.py
+python scripts\Signoz\train_signoz_enhanced.py
 ```
 
 ### RCAEval benchmark
 ```powershell
+python scripts\RCAEval\load_rcaeval.py  
 python scripts\RCAEval\extract_features_enhanced.py
 python scripts\RCAEval\train_enhanced_fixed.py
-python scripts\RCAEval\show_tables.py
 ```
 
-## 11. Notes
+## 11. Notes/Current Direction
 -**Track A (SigNoz) is used for production-like validation**  
 -**Track B (RCAEval) is used for benchmark/methodology validation**  
-
-### Current latest project direction is:
-1. no embedding required for reproduction
-2. focus on logs + traces + alignment + enhanced feature fusion
-3. compare with literature baselines on RCAEval
-4. compare baseline vs harder setting on SigNoz

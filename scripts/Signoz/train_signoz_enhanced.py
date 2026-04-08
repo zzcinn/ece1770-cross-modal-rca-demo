@@ -42,8 +42,6 @@ def compute_metrics(ranks):
 def main():
     root = os.getcwd()
     in_path = os.path.join(root, "datasets", "signoz_features_enhanced.csv")
-    out_pred = os.path.join(root, "datasets", "signoz_predictions_enhanced.csv")
-    out_sum = os.path.join(root, "datasets", "signoz_eval_summary.csv")
     out_imp = os.path.join(root, "datasets", "signoz_feature_importance.csv")
 
     df = pd.read_csv(in_path)
@@ -77,7 +75,6 @@ def main():
     if len(case_ids) < 2:
         raise ValueError("Need at least 2 cases")
 
-    all_predictions = []
     summary_rows = []
     importance_rows = []
 
@@ -118,8 +115,6 @@ def main():
             ranks.append(root_rank)
             print(f"{holdout_case}: rank={root_rank}")
 
-            all_predictions.append(test_df)
-
             if hasattr(model, "feature_importances_"):
                 for feat, val in zip(feature_cols, model.feature_importances_):
                     fold_importance[feat].append(float(val))
@@ -136,12 +131,8 @@ def main():
                 "importance_std": float(np.std(vals)) if vals else 0.0,
             })
 
-    if all_predictions:
-        pd.concat(all_predictions, ignore_index=True).to_csv(out_pred, index=False)
-
     if summary_rows:
         sum_df = pd.DataFrame(summary_rows)
-        sum_df.to_csv(out_sum, index=False)
         print("\nSummary:")
         print(sum_df.to_string(index=False))
 

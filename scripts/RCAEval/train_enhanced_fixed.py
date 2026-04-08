@@ -2,7 +2,6 @@
 import numpy as np
 from sklearn.preprocessing import StandardScaler
 from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
-from pathlib import Path
 import warnings
 
 warnings.filterwarnings("ignore")
@@ -52,8 +51,6 @@ def evaluate_topk_per_case(features_df, model, scaler, feature_cols):
 
         results.append({
             "case_id": case_id,
-            "system": case_data["system"].iloc[0],
-            "fault_type": case_data["fault_type"].iloc[0],
             "top1": calculate_topk_accuracy(y_true, y_scores, 1),
             "top3": calculate_topk_accuracy(y_true, y_scores, 3),
             "top5": calculate_topk_accuracy(y_true, y_scores, 5),})
@@ -105,29 +102,8 @@ if __name__ == "__main__":
             print(f"Error in {model_name}: {e}")
 
     print("\nResults:")
-
     for model_name, results in all_results.items():
         top1 = results["top1"].mean() * 100
         top3 = results["top3"].mean() * 100
         top5 = results["top5"].mean() * 100
         print(f"  {model_name}: Top-1={top1:.1f}%, Top-3={top3:.1f}%, Top-5={top5:.1f}%")
-
-    if all_results:
-        best_model = max(all_results.keys(), key=lambda x: all_results[x]["top5"].mean())
-        best_results = all_results[best_model]
-
-        print(f"\nBy Fault Type ({best_model}):")
-        for ft in sorted(best_results["fault_type"].unique()):
-            ft_data = best_results[best_results["fault_type"] == ft]
-            top5 = ft_data["top5"].mean() * 100
-            count = len(ft_data)
-            print(f"  {ft.upper()}: {top5:.1f}% (n={count})")
-
-        output_dir = Path("datasets/results")
-        output_dir.mkdir(parents=True, exist_ok=True)
-
-        for model_name, results in all_results.items():
-            fname = model_name.replace(" ", "_").lower() + "_enhanced.csv"
-            results.to_csv(output_dir / fname, index=False)
-
-        print(f"\n✓ Saved to {output_dir}")
